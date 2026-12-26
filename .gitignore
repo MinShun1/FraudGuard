@@ -1,0 +1,53 @@
+# ---------------------------------------------------------------------------
+# Data: the BAF dataset licence does not allow sharing adapted material, so no
+# raw or derived data is ever committed. See docs/data_licence.md.
+# ---------------------------------------------------------------------------
+1_Data/raw/*
+!1_Data/raw/.gitkeep
+!1_Data/raw/.gitignore
+!1_Data/raw/*.dvc
+1_Data/processed/
+*.csv
+*.parquet
+*.feather
+*.zip
+
+# Model files, experiment tracking and other generated artifacts (kept local).
+artifacts/
+mlruns/
+mlartifacts/
+catboost_info/
+*.cbm
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+
+# Python and tooling
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.uv-cache/
+uv.toml
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+kaggle.json
+*.local
+*.local.*
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

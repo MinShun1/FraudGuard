@@ -1,0 +1,16 @@
+# Original research artifacts. They must never change: the repository safety
+# script and the test suite compare their SHA-256 hashes with the values below.
+baseline_commit: 74e6c91
+artifacts:
+  - path: "2_Notebook/credit-fraud-analytics.ipynb"
+    sha256: "c63796419d1678862f81d00686772475c67508e30fbaa42b00990cbe6500ba08"
+  - path: "2_Notebook/credit-fraud-analytics.pdf"
+    sha256: "3498c49a327689866757f62d3f8405566d5090e3362c6c2d35978b7c5c0fe303"
+  - path: "1_Data/Link to Kaggle Dataset.txt"
+    sha256: "45e315c0bf99cb95d6eb57b96569b3dce5c5e4b5e3515f4397649baa1d8283f9"
+
+# Used only by scripts/legacy/reproduce_notebook.py, which patches this path in a
+# copy of the notebook (never in the original).
+notebook:
+  path: "2_Notebook/credit-fraud-analytics.ipynb"
+  kaggle_data_path: "/kaggle/input/bank-account-fraud-dataset-neurips-2022/Base.csv"

@@ -1,0 +1,61 @@
+# Decision-policy assumptions (pre-registered; protocol amendment A1, Phase 2 plan section 2.5).
+#
+# Every value below is a SIMULATED ASSUMPTION: not data, not observed costs, losses or savings.
+# Defaults reuse the original notebook's illustrative numbers. The review and decline thresholds
+# follow from these values alone; data enters only through calibration and the capacity price.
+# Validated by fraudguard.training_config: every assumption must carry status "simulated".
+
+label: "simulated under stated assumptions; not observed costs, losses or savings"
+currency: IDR
+
+assumptions:
+  cost_missed_fraud:
+    symbol: C_FN
+    description: "Loss when a fraudulent application is approved"
+    value: 5000000
+    status: simulated
+    source: "Original notebook (illustrative)"
+  cost_review:
+    symbol: C_R
+    description: "Cost of one manual review"
+    value: 50000
+    status: simulated
+    source: "Original notebook (illustrative)"
+  cost_declined_legitimate:
+    symbol: C_D
+    description: "Cost of declining a legitimate applicant"
+    value: 1000000
+    status: simulated
+    source: "Original notebook (illustrative)"
+  review_effectiveness:
+    symbol: r
+    description: "Share of fraud that a manual review catches. A simulated assumption, not an empirically measured review effectiveness"
+    value: 0.9
+    status: simulated
+    source: "Assumption approved by the owner (Phase 2 decision 4); the notebook implicitly used 1.0"
+  review_capacity:
+    symbol: k
+    description: "Maximum share of applications sent to manual review"
+    value: 0.05
+    status: simulated
+    source: "Assumption"
+
+# Sensitivity scenarios. Each changes exactly one assumption from the headline values above.
+# Every scenario's capacity price is fitted on month 5 (out-of-fold probabilities) and frozen
+# with its thresholds before months 6-7 are unlocked; the test months only evaluate them.
+# The values of r are simulated assumptions, not measured review effectiveness (r = 0.8, the
+# thirteenth scenario, was approved by the owner on 2026-12-21).
+scenarios:
+  - {name: r_0_5, change: {review_effectiveness: 0.5}}
+  - {name: r_0_7, change: {review_effectiveness: 0.7}}
+  - {name: r_0_8, change: {review_effectiveness: 0.8}}
+  - {name: r_1_0_notebook, change: {review_effectiveness: 1.0}}
+  - {name: missed_fraud_half, change: {cost_missed_fraud: 2500000}}
+  - {name: missed_fraud_double, change: {cost_missed_fraud: 10000000}}
+  - {name: declined_legitimate_half, change: {cost_declined_legitimate: 500000}}
+  - {name: declined_legitimate_double, change: {cost_declined_legitimate: 2000000}}
+  - {name: review_cost_half, change: {cost_review: 25000}}
+  - {name: review_cost_double, change: {cost_review: 100000}}
+  - {name: capacity_1pct, change: {review_capacity: 0.01}}
+  - {name: capacity_2pct, change: {review_capacity: 0.02}}
+  - {name: capacity_10pct, change: {review_capacity: 0.10}}

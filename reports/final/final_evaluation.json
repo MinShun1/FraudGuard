@@ -1,0 +1,2829 @@
+{
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 2026
+  },
+  "calibration": {
+    "brier_score": 0.01238310257159128,
+    "calibration_error": 0.0007933811265518145,
+    "fraud_rate": 0.014038271117159567,
+    "intercept": -0.12898049129272351,
+    "log_loss": 0.05400929707849955,
+    "mean_predicted": 0.013768434273930714,
+    "reliability": [
+      {
+        "fraud_rate": 0.00034143010438006046,
+        "highest": 0.0004183035066211427,
+        "lowest": 8.389182923895788e-06,
+        "mean_probability": 0.0002511247714650028,
+        "rows": 20502
+      },
+      {
+        "fraud_rate": 0.0006341154090044388,
+        "highest": 0.0007717915226363448,
+        "lowest": 0.0004183154032699754,
+        "mean_probability": 0.0005888567082801861,
+        "rows": 20501
+      },
+      {
+        "fraud_rate": 0.0010731183844690502,
+        "highest": 0.0012354805375588418,
+        "lowest": 0.0007718126541235715,
+        "mean_probability": 0.000991310200374428,
+        "rows": 20501
+      },
+      {
+        "fraud_rate": 0.0013657870347787912,
+        "highest": 0.001874024407592545,
+        "lowest": 0.0012354914645187343,
+        "mean_probability": 0.0015328814988405206,
+        "rows": 20501
+      },
+      {
+        "fraud_rate": 0.002682795961172626,
+        "highest": 0.0028020628921167634,
+        "lowest": 0.0018740346051538403,
+        "mean_probability": 0.002307820160044894,
+        "rows": 20501
+      },
+      {
+        "fraud_rate": 0.002682795961172626,
+        "highest": 0.004270981299464793,
+        "lowest": 0.0028020886779650533,
+        "mean_probability": 0.00347953967916255,
+        "rows": 20501
+      },
+      {
+        "fraud_rate": 0.0063411540900443885,
+        "highest": 0.006771403103678519,
+        "lowest": 0.004270999365450168,
+        "mean_probability": 0.005394269335638404,
+        "rows": 20501
+      },
+      {
+        "fraud_rate": 0.009414174918296669,
+        "highest": 0.012049461751357904,
+        "lowest": 0.0067718925051553636,
+        "mean_probability": 0.009038341997891539,
+        "rows": 20501
+      },
+      {
+        "fraud_rate": 0.02155992390615092,
+        "highest": 0.027787793734970867,
+        "lowest": 0.012049774551355197,
+        "mean_probability": 0.018158878224963003,
+        "rows": 20501
+      },
+      {
+        "fraud_rate": 0.09428808350812155,
+        "highest": 0.9303641052549777,
+        "lowest": 0.027788800253965962,
+        "mean_probability": 0.09594197951143461,
+        "rows": 20501
+      }
+    ],
+    "slope": 0.9494910575897758
+  },
+  "champion": "xgboost/s2",
+  "champion_minus_baseline": {
+    "pr_auc": {
+      "difference": 0.01726196698932342,
+      "high": 0.023915798382996224,
+      "low": 0.011168171803119723
+    },
+    "recall_at_fpr": {
+      "difference": 0.018415566365531655,
+      "high": 0.03127171646977067,
+      "low": 0.006949270326615742
+    },
+    "roc_auc": {
+      "difference": 0.010329109505085143,
+      "high": 0.012735249941410953,
+      "low": 0.007897077142394387
+    }
+  },
+  "currency": "IDR",
+  "development": {
+    "baseline_recall_at_fpr": 0.5237420269312544,
+    "calibration_error": 0.0007878129976316174,
+    "fpr_ratio": 0.324652896744082,
+    "fraud_rate": 0.01182504630289215,
+    "headline": {
+      "decline_precision": 0.6301369863013698,
+      "decline_share": 0.000611784819355866,
+      "fraud_caught": 0.4739900779588945,
+      "fraud_flagged": 0.523033309709426,
+      "legitimate_declined": 0.00022898432729493183,
+      "policy_fpr": 0.04495725625890495,
+      "review_share": 0.04999874290790543,
+      "simulated_cost_per_1000": 33826672.142001115
+    },
+    "recall_at_fpr": 0.5379163713678242
+  },
+  "fairness": {
+    "at_5pct_fpr": [
+      {
+        "fpr": 0.03648216932497948,
+        "fraud": 1889,
+        "group": "<50",
+        "legitimate": 169343,
+        "recall": 0.4679724722075172,
+        "rows": 171232
+      },
+      {
+        "fpr": 0.1197926197011284,
+        "fraud": 989,
+        "group": ">=50",
+        "legitimate": 32790,
+        "recall": 0.6936299292214358,
+        "rows": 33779
+      }
+    ],
+    "attribute": "customer_age",
+    "fpr_ratio": 0.3045443819160074,
+    "fpr_ratio_interval": {
+      "high": 0.3163499369038182,
+      "low": 0.29295134127955635
+    },
+    "note": "The policy has no group-specific thresholds. Ratio: lower group rate / higher.",
+    "policy": [
+      {
+        "fraud_flagged": 0.48173636844891476,
+        "group": "<50",
+        "legitimate_declined": 0.0002952587352296818,
+        "legitimate_reviewed": 0.03863755809215615
+      },
+      {
+        "fraud_flagged": 0.704752275025278,
+        "group": ">=50",
+        "legitimate_declined": 0.0017383348581884721,
+        "legitimate_reviewed": 0.12415370539798719
+      }
+    ]
+  },
+  "feature_drift": {
+    "psi": [
+      {
+        "band": "large",
+        "feature": "velocity_4w",
+        "psi": 3.7387551843408278
+      },
+      {
+        "band": "large",
+        "feature": "velocity_24h",
+        "psi": 1.8918001916791034
+      },
+      {
+        "band": "large",
+        "feature": "velocity_6h",
+        "psi": 1.0886336934890393
+      },
+      {
+        "band": "large",
+        "feature": "zip_count_4w",
+        "psi": 0.4909205471114566
+      },
+      {
+        "band": "large",
+        "feature": "date_of_birth_distinct_emails_4w",
+        "psi": 0.3988503036215732
+      },
+      {
+        "band": "large",
+        "feature": "credit_risk_score",
+        "psi": 0.2611732957313004
+      },
+      {
+        "band": "stable",
+        "feature": "income",
+        "psi": 0.0817839022253306
+      },
+      {
+        "band": "stable",
+        "feature": "proposed_credit_limit",
+        "psi": 0.07052519644870281
+      },
+      {
+        "band": "stable",
+        "feature": "session_length_in_minutes",
+        "psi": 0.06263677280179347
+      },
+      {
+        "band": "stable",
+        "feature": "name_email_similarity",
+        "psi": 0.04380185526966457
+      },
+      {
+        "band": "stable",
+        "feature": "bank_branch_count_8w",
+        "psi": 0.03915741698611315
+      },
+      {
+        "band": "stable",
+        "feature": "prev_address_months_count",
+        "psi": 0.03563735676686772
+      },
+      {
+        "band": "stable",
+        "feature": "housing_status",
+        "psi": 0.029495895346137033
+      },
+      {
+        "band": "stable",
+        "feature": "current_address_months_count",
+        "psi": 0.027361598356468366
+      },
+      {
+        "band": "stable",
+        "feature": "days_since_request",
+        "psi": 0.026324741992258604
+      },
+      {
+        "band": "stable",
+        "feature": "phone_home_valid",
+        "psi": 0.024729467350845937
+      },
+      {
+        "band": "stable",
+        "feature": "employment_status",
+        "psi": 0.023002420758471663
+      },
+      {
+        "band": "stable",
+        "feature": "payment_type",
+        "psi": 0.020400241399925315
+      },
+      {
+        "band": "stable",
+        "feature": "customer_age",
+        "psi": 0.018115728001091815
+      },
+      {
+        "band": "stable",
+        "feature": "bank_months_count",
+        "psi": 0.016659464427661776
+      },
+      {
+        "band": "stable",
+        "feature": "email_is_free",
+        "psi": 0.015999042640720506
+      },
+      {
+        "band": "stable",
+        "feature": "device_os",
+        "psi": 0.011856782521780245
+      },
+      {
+        "band": "stable",
+        "feature": "intended_balcon_amount",
+        "psi": 0.008775478040845984
+      },
+      {
+        "band": "stable",
+        "feature": "phone_mobile_valid",
+        "psi": 0.007747140022728964
+      },
+      {
+        "band": "stable",
+        "feature": "keep_alive_session",
+        "psi": 0.0074412091154193345
+      },
+      {
+        "band": "stable",
+        "feature": "device_distinct_emails_8w",
+        "psi": 0.0020164289489604764
+      },
+      {
+        "band": "stable",
+        "feature": "source",
+        "psi": 0.0001785730702969986
+      },
+      {
+        "band": "stable",
+        "feature": "has_other_cards",
+        "psi": 4.341579876273055e-05
+      },
+      {
+        "band": "stable",
+        "feature": "foreign_request",
+        "psi": 0.0
+      }
+    ],
+    "reference": "training months 0-4"
+  },
+  "fraud": 2878,
+  "fraud_rate": 0.014038271117159567,
+  "label": "final evaluation on months 6-7, run once on the frozen package",
+  "manifest": {
+    "created_utc": "2026-12-24T10:58:27+00:00",
+    "git_commit": "eaa21bcd8a023a5bebf4d3ab1cc014164a1dc02a"
+  },
+  "models": {
+    "champion": {
+      "achieved_fpr": 0.049996784295488615,
+      "by_month": {
+        "6": {
+          "fraud": 1450,
+          "pr_auc": 0.1813421748657276,
+          "recall_at_fpr": 0.5220689655172414,
+          "roc_auc": 0.893588377619133,
+          "rows": 108168
+        },
+        "7": {
+          "fraud": 1428,
+          "pr_auc": 0.21915951191346916,
+          "recall_at_fpr": 0.5777310924369747,
+          "roc_auc": 0.8971726525332137,
+          "rows": 96843
+        }
+      },
+      "detected_fraud": 1570,
+      "intervals": {
+        "fixed_threshold_fpr": {
+          "high": 0.059763249939396336,
+          "low": 0.05775887658126085
+        },
+        "fixed_threshold_recall": {
+          "high": 0.603544127866574,
+          "low": 0.5653231410701877
+        },
+        "pr_auc": {
+          "high": 0.21151100641004988,
+          "low": 0.18394186261881965
+        },
+        "recall_at_fpr": {
+          "high": 0.565331827658096,
+          "low": 0.5260597637248089
+        },
+        "roc_auc": {
+          "high": 0.9007111852535723,
+          "low": 0.8889288334595349
+        }
+      },
+      "month_5_threshold": {
+        "flagged_share": 0.06613791455092653,
+        "flagged_share_identity": 0.06613791455092653,
+        "fpr": 0.05875834227958819,
+        "precision": 0.1240504461980972,
+        "recall": 0.5844336344683808,
+        "threshold": 0.23461613059043884
+      },
+      "pr_auc": 0.19765053949480257,
+      "recall_at_fpr": 0.5455177206393329,
+      "roc_auc": 0.8948849806253416,
+      "roc_curve": [
+        {
+          "fpr": 0.001,
+          "recall": 0.0660180681028492
+        },
+        {
+          "fpr": 0.002,
+          "recall": 0.09833217512161223
+        },
+        {
+          "fpr": 0.005,
+          "recall": 0.18033356497567754
+        },
+        {
+          "fpr": 0.01,
+          "recall": 0.2567755385684503
+        },
+        {
+          "fpr": 0.02,
+          "recall": 0.3690062543432939
+        },
+        {
+          "fpr": 0.03,
+          "recall": 0.45378735232800554
+        },
+        {
+          "fpr": 0.05,
+          "recall": 0.5455177206393329
+        },
+        {
+          "fpr": 0.075,
+          "recall": 0.6299513551077137
+        },
+        {
+          "fpr": 0.1,
+          "recall": 0.6924947880472551
+        },
+        {
+          "fpr": 0.15,
+          "recall": 0.7800555941626129
+        },
+        {
+          "fpr": 0.2,
+          "recall": 0.8321751216122307
+        },
+        {
+          "fpr": 0.3,
+          "recall": 0.8957609451007644
+        },
+        {
+          "fpr": 0.5,
+          "recall": 0.9600416956219597
+        },
+        {
+          "fpr": 0.75,
+          "recall": 0.9906184850590688
+        },
+        {
+          "fpr": 1.0,
+          "recall": 1.0
+        }
+      ],
+      "threshold": 0.26349350810050964,
+      "top_share": [
+        {
+          "flagged_share": 0.004999731721712494,
+          "fpr": 0.0032008627982565933,
+          "precision": 0.36878048780487804,
+          "recall": 0.13134120917303682,
+          "share": 0.005,
+          "threshold": 0.7332804799079895
+        },
+        {
+          "flagged_share": 0.009999463443424988,
+          "fpr": 0.007089391638178823,
+          "precision": 0.30097560975609755,
+          "recall": 0.2143849895760945,
+          "share": 0.01,
+          "threshold": 0.6258212924003601
+        },
+        {
+          "flagged_share": 0.019998926886849976,
+          "fpr": 0.015727268679532783,
+          "precision": 0.22463414634146342,
+          "recall": 0.3200138985406532,
+          "share": 0.02,
+          "threshold": 0.4874236583709717
+        },
+        {
+          "flagged_share": 0.02999839033027496,
+          "fpr": 0.02447893218821271,
+          "precision": 0.1954471544715447,
+          "recall": 0.4176511466296039,
+          "share": 0.03,
+          "threshold": 0.39845776557922363
+        },
+        {
+          "flagged_share": 0.049997317217124936,
+          "fpr": 0.04328338272325647,
+          "precision": 0.1464390243902439,
+          "recall": 0.5215427380125087,
+          "share": 0.05,
+          "threshold": 0.2901018261909485
+        },
+        {
+          "flagged_share": 0.0749959758256874,
+          "fpr": 0.0674061137963618,
+          "precision": 0.11382113821138211,
+          "recall": 0.6080611535788742,
+          "share": 0.075,
+          "threshold": 0.21025995910167694
+        },
+        {
+          "flagged_share": 0.09999951222129544,
+          "fpr": 0.09186030979602539,
+          "precision": 0.09428808350812155,
+          "recall": 0.671646977067408,
+          "share": 0.1,
+          "threshold": 0.16244913637638092
+        },
+        {
+          "flagged_share": 0.14999682943842038,
+          "fpr": 0.14122384766465643,
+          "precision": 0.07170498520373321,
+          "recall": 0.7661570535093816,
+          "share": 0.15,
+          "threshold": 0.10833112895488739
+        },
+        {
+          "flagged_share": 0.19999902444259088,
+          "fpr": 0.19109695101739943,
+          "precision": 0.05792400370713624,
+          "recall": 0.825225851285615,
+          "share": 0.2,
+          "threshold": 0.07807504385709763
+        },
+        {
+          "flagged_share": 0.2999985366638863,
+          "fpr": 0.29156545442851983,
+          "precision": 0.04175406077752305,
+          "recall": 0.8922863099374566,
+          "share": 0.3,
+          "threshold": 0.04588261619210243
+        },
+        {
+          "flagged_share": 0.4999975611064772,
+          "fpr": 0.4934968560304354,
+          "precision": 0.026857226476757232,
+          "recall": 0.9565670604586518,
+          "share": 0.5,
+          "threshold": 0.019894883036613464
+        }
+      ]
+    },
+    "notebook_baseline": {
+      "achieved_fpr": 0.049996784295488615,
+      "by_month": {
+        "6": {
+          "fraud": 1450,
+          "pr_auc": 0.16404399126618288,
+          "recall_at_fpr": 0.506896551724138,
+          "roc_auc": 0.8839134334704872,
+          "rows": 108168
+        },
+        "7": {
+          "fraud": 1428,
+          "pr_auc": 0.2023656147884225,
+          "recall_at_fpr": 0.5497198879551821,
+          "roc_auc": 0.8866582528835043,
+          "rows": 96843
+        }
+      },
+      "detected_fraud": 1517,
+      "intervals": {
+        "fixed_threshold_fpr": {
+          "high": 0.05548821815339405,
+          "low": 0.05353888281478037
+        },
+        "fixed_threshold_recall": {
+          "high": 0.5569840166782488,
+          "low": 0.5218902015288395
+        },
+        "pr_auc": {
+          "high": 0.19398353689612868,
+          "low": 0.16793880481087667
+        },
+        "recall_at_fpr": {
+          "high": 0.5444753300903405,
+          "low": 0.5086779013203613
+        },
+        "roc_auc": {
+          "high": 0.8907003396682649,
+          "low": 0.8782223883532989
+        }
+      },
+      "label": "historical baseline with known selection leakage",
+      "month_5_threshold": {
+        "flagged_share": 0.06130402758876353,
+        "flagged_share_identity": 0.06130402758876353,
+        "fpr": 0.05449382337371928,
+        "precision": 0.12356779121578612,
+        "recall": 0.5396108408617095,
+        "threshold": 0.9154673833590747
+      },
+      "notebook_thresholds": [
+        {
+          "flagged_share": 0.19664310695523654,
+          "fpr": 0.1881286083915046,
+          "precision": 0.05672967207421739,
+          "recall": 0.7946490618485059,
+          "threshold": 0.5
+        },
+        {
+          "flagged_share": 0.45899976098843476,
+          "fpr": 0.45212310706317127,
+          "precision": 0.028809776833156216,
+          "recall": 0.9419735927727588,
+          "threshold": 0.073
+        }
+      ],
+      "pr_auc": 0.18038857250547916,
+      "recall_at_fpr": 0.5271021542738012,
+      "roc_auc": 0.8845558711202565,
+      "roc_curve": [
+        {
+          "fpr": 0.001,
+          "recall": 0.05906879777623349
+        },
+        {
+          "fpr": 0.002,
+          "recall": 0.0969423210562891
+        },
+        {
+          "fpr": 0.005,
+          "recall": 0.16678248783877692
+        },
+        {
+          "fpr": 0.01,
+          "recall": 0.24183460736622656
+        },
+        {
+          "fpr": 0.02,
+          "recall": 0.3425990271021543
+        },
+        {
+          "fpr": 0.03,
+          "recall": 0.4214732453092425
+        },
+        {
+          "fpr": 0.05,
+          "recall": 0.5271021542738012
+        },
+        {
+          "fpr": 0.075,
+          "recall": 0.6118832522585128
+        },
+        {
+          "fpr": 0.1,
+          "recall": 0.6692147324530924
+        },
+        {
+          "fpr": 0.15,
+          "recall": 0.755733148019458
+        },
+        {
+          "fpr": 0.2,
+          "recall": 0.8075052119527449
+        },
+        {
+          "fpr": 0.3,
+          "recall": 0.8856845031271716
+        },
+        {
+          "fpr": 0.5,
+          "recall": 0.9520500347463516
+        },
+        {
+          "fpr": 0.75,
+          "recall": 0.9874913134120917
+        },
+        {
+          "fpr": 1.0,
+          "recall": 1.0
+        }
+      ],
+      "threshold": 0.9256974734438808,
+      "top_share": [
+        {
+          "flagged_share": 0.004999731721712494,
+          "fpr": 0.0032503351753548405,
+          "precision": 0.3590243902439024,
+          "recall": 0.12786657400972898,
+          "share": 0.005,
+          "threshold": 0.9966281139108618
+        },
+        {
+          "flagged_share": 0.009999463443424988,
+          "fpr": 0.007242756007183389,
+          "precision": 0.28585365853658534,
+          "recall": 0.20361362056984017,
+          "share": 0.01,
+          "threshold": 0.9929058996704146
+        },
+        {
+          "flagged_share": 0.019998926886849976,
+          "fpr": 0.01590536923708647,
+          "precision": 0.21585365853658536,
+          "recall": 0.30750521195274494,
+          "share": 0.02,
+          "threshold": 0.9834142187416871
+        },
+        {
+          "flagged_share": 0.02999839033027496,
+          "fpr": 0.024904394631257636,
+          "precision": 0.18146341463414634,
+          "recall": 0.3877692842251564,
+          "share": 0.03,
+          "threshold": 0.9714852557182685
+        },
+        {
+          "flagged_share": 0.049997317217124936,
+          "fpr": 0.04360495317439508,
+          "precision": 0.14009756097560977,
+          "recall": 0.49895760945100764,
+          "share": 0.05,
+          "threshold": 0.9392116854449868
+        },
+        {
+          "flagged_share": 0.0749959758256874,
+          "fpr": 0.06771284253437093,
+          "precision": 0.10978861788617886,
+          "recall": 0.5865184155663655,
+          "share": 0.075,
+          "threshold": 0.8825224757995807
+        },
+        {
+          "flagged_share": 0.09999951222129544,
+          "fpr": 0.0921027244438068,
+          "precision": 0.09189795619725867,
+          "recall": 0.6546212647671994,
+          "share": 0.1,
+          "threshold": 0.813176493449817
+        },
+        {
+          "flagged_share": 0.14999682943842038,
+          "fpr": 0.14151078745182627,
+          "precision": 0.06981886767909987,
+          "recall": 0.746004169562196,
+          "share": 0.15,
+          "threshold": 0.6528913483927694
+        },
+        {
+          "flagged_share": 0.19999902444259088,
+          "fpr": 0.19149767727189523,
+          "precision": 0.055948490317545486,
+          "recall": 0.7970813064628214,
+          "share": 0.2,
+          "threshold": 0.48951924281644027
+        },
+        {
+          "flagged_share": 0.2999985366638863,
+          "fpr": 0.2917534494614932,
+          "precision": 0.04113620473798026,
+          "recall": 0.8790826963168867,
+          "share": 0.3,
+          "threshold": 0.24585083816408917
+        },
+        {
+          "flagged_share": 0.4999975611064772,
+          "fpr": 0.4935710645960828,
+          "precision": 0.026710892151602363,
+          "recall": 0.95135510771369,
+          "share": 0.5,
+          "threshold": 0.05355657807600976
+        }
+      ]
+    }
+  },
+  "months": [
+    6,
+    7
+  ],
+  "policies": {
+    "capacity_10pct": {
+      "counts": {
+        "approve": {
+          "fraud": 841,
+          "legitimate": 180330
+        },
+        "decline": {
+          "fraud": 88,
+          "legitimate": 58
+        },
+        "review": {
+          "fraud": 1949,
+          "legitimate": 21745
+        }
+      },
+      "decline_from": 0.5962304924925168,
+      "decline_precision": 0.6027397260273972,
+      "decline_share": 0.000712156908653682,
+      "fraud": 2878,
+      "fraud_caught": 0.6400625434329396,
+      "fraud_flagged": 0.7077831827658095,
+      "legitimate_declined": 0.0002869397871698337,
+      "policy_fpr": 0.10786462378730835,
+      "review_capacity": 0.1,
+      "review_from": 0.02347872472471661,
+      "review_precision": 0.08225711150502237,
+      "review_share": 0.11557428625781056,
+      "rows": 205011,
+      "simulated_cost": {
+        "declined_legitimate": 58000000.0,
+        "missed_fraud": 5179499999.999999,
+        "reviews": 1184700000.0,
+        "total": 6422199999.999999
+      },
+      "simulated_cost_approve_all_per_1000": 70191355.58579783,
+      "simulated_cost_per_1000": 31326123.964079972,
+      "within_capacity": false
+    },
+    "capacity_1pct": {
+      "counts": {
+        "approve": {
+          "fraud": 1986,
+          "legitimate": 199145
+        },
+        "decline": {
+          "fraud": 460,
+          "legitimate": 857
+        },
+        "review": {
+          "fraud": 432,
+          "legitimate": 2131
+        }
+      },
+      "decline_from": 0.266616902500391,
+      "decline_precision": 0.3492786636294609,
+      "decline_share": 0.006424045539019857,
+      "fraud": 2878,
+      "fraud_caught": 0.2949270326615705,
+      "fraud_flagged": 0.30993745656706045,
+      "legitimate_declined": 0.004239782717319784,
+      "policy_fpr": 0.014782346276956262,
+      "review_capacity": 0.01,
+      "review_from": 0.13334992138875856,
+      "review_precision": 0.1685524775653531,
+      "review_share": 0.01250176819780402,
+      "rows": 205011,
+      "simulated_cost": {
+        "declined_legitimate": 857000000.0,
+        "missed_fraud": 10146000000.0,
+        "reviews": 128150000.0,
+        "total": 11131150000.0
+      },
+      "simulated_cost_approve_all_per_1000": 70191355.58579783,
+      "simulated_cost_per_1000": 54295379.27233173,
+      "within_capacity": false
+    },
+    "capacity_2pct": {
+      "counts": {
+        "approve": {
+          "fraud": 1719,
+          "legitimate": 197490
+        },
+        "decline": {
+          "fraud": 263,
+          "legitimate": 362
+        },
+        "review": {
+          "fraud": 896,
+          "legitimate": 4281
+        }
+      },
+      "decline_from": 0.37706384298702084,
+      "decline_precision": 0.4208,
+      "decline_share": 0.0030486169034832276,
+      "fraud": 2878,
+      "fraud_caught": 0.3715774843641418,
+      "fraud_flagged": 0.4027102154273801,
+      "legitimate_declined": 0.0017909000509565484,
+      "policy_fpr": 0.022970024686716172,
+      "review_capacity": 0.02,
+      "review_from": 0.09653427455988195,
+      "review_precision": 0.17307320842186594,
+      "review_share": 0.025252303534932272,
+      "rows": 205011,
+      "simulated_cost": {
+        "declined_legitimate": 362000000.0,
+        "missed_fraud": 9043000000.0,
+        "reviews": 258850000.0,
+        "total": 9663850000.0
+      },
+      "simulated_cost_approve_all_per_1000": 70191355.58579783,
+      "simulated_cost_per_1000": 47138202.34036222,
+      "within_capacity": false
+    },
+    "declined_legitimate_double": {
+      "counts": {
+        "approve": {
+          "fraud": 1276,
+          "legitimate": 191512
+        },
+        "decline": {
+          "fraud": 36,
+          "legitimate": 18
+        },
+        "review": {
+          "fraud": 1566,
+          "legitimate": 10603
+        }
+      },
+      "decline_from": 0.7123327977210283,
+      "decline_precision": 0.6666666666666666,
+      "decline_share": 0.0002634005004609509,
+      "fraud": 2878,
+      "fraud_caught": 0.502223766504517,
+      "fraud_flagged": 0.556636553161918,
+      "legitimate_declined": 8.905027877684495e-05,
+      "policy_fpr": 0.052544611716048344,
+      "review_capacity": 0.05,
+      "review_from": 0.04870400126609537,
+      "review_precision": 0.12868764894403814,
+      "review_share": 0.05935779055757984,
+      "rows": 205011,
+      "simulated_cost": {
+        "declined_legitimate": 36000000.0,
+        "missed_fraud": 7163000000.0,
+        "reviews": 608450000.0,
+        "total": 7807450000.0
+      },
+      "simulated_cost_approve_all_per_1000": 70191355.58579783,
+      "simulated_cost_per_1000": 38083078.4689602,
+      "within_capacity": false
+    },
+    "declined_legitimate_half": {
+      "counts": {
+        "approve": {
+          "fraud": 1221,
+          "legitimate": 190728
+        },
+        "decline": {
+          "fraud": 394,
+          "legitimate": 685
+        },
+        "review": {
+          "fraud": 1263,
+          "legitimate": 10720
+        }
+      },
+      "decline_from": 0.29537604916840793,
+      "decline_precision": 0.36515291936978683,
+      "decline_share": 0.005263132222173444,
+      "fraud": 2878,
+      "fraud_caught": 0.5318624044475331,
+      "fraud_flagged": 0.5757470465601112,
+      "legitimate_declined": 0.003388857831229933,
+      "policy_fpr": 0.05642324608055092,
+      "review_capacity": 0.05,
+      "review_from": 0.04547198907368713,
+      "review_precision": 0.10539931569723775,
+      "review_share": 0.05845052216710323,
+      "rows": 205011,
+      "simulated_cost": {
+        "declined_legitimate": 342500000.0,
+        "missed_fraud": 6736500000.0,
+        "reviews": 599150000.0,
+        "total": 7678150000.0
+      },
+      "simulated_cost_approve_all_per_1000": 70191355.58579783,
+      "simulated_cost_per_1000": 37452380.60396759,
+      "within_capacity": false
+    },
+    "headline": {
+      "counts": {
+        "approve": {
+          "fraud": 1271,
+          "legitimate": 191412
+        },
+        "decline": {
+          "fraud": 128,
+          "legitimate": 107
+        },
+        "review": {
+          "fraud": 1479,
+          "legitimate": 10614
+        }
+      },
+      "decline_from": 0.5219099421054125,
+      "decline_precision": 0.5446808510638298,
+      "decline_share": 0.0011462799557096937,
+      "fraud": 2878,
+      "fraud_caught": 0.5069840166782489,
+      "fraud_flagged": 0.5583738707435719,
+      "intervals": {
+        "decline_precision": {
+          "high": 0.6025118013088725,
+          "low": 0.4767893055719863
+        },
+        "decline_share": {
+          "high": 0.0012974913541224616,
+          "low": 0.0010047021867119327
+        },
+        "fraud_caught": {
+          "high": 0.5238594510076443,
+          "low": 0.4904082696316887
+        },
+        "fraud_flagged": {
+          "high": 0.5774930507296734,
+          "low": 0.5399583043780403
+        },
+        "legitimate_declined": {
+          "high": 0.0006431409022772135,
+          "low": 0.0004352332375218297
+        },
+        "policy_fpr": {
+          "high": 0.054019383277347094,
+          "low": 0.052054340459004714
+        },
+        "review_share": {
+          "high": 0.05999214676285663,
+          "low": 0.05802103301774052
+        },
+        "simulated_cost_per_1000": {
+          "high": 39250845.07660565,
+          "low": 36945755.349712946
+        }
+      },
+      "legitimate_declined": 0.0005293544349512449,
+      "policy_fpr": 0.05303933548703082,
+      "review_capacity": 0.05,
+      "review_from": 0.048252241520418064,
+      "review_precision": 0.1223021582733813,
+      "review_share": 0.058987078742116276,
+      "review_share_by_month": {
+        "6": 0.0633551512462096,
+        "7": 0.054108195739495886
+      },
+      "rows": 205011,
+      "simulated_cost": {
+        "declined_legitimate": 107000000.0,
+        "missed_fraud": 7094499999.999999,
+        "reviews": 604650000.0,
+        "total": 7806149999.999999
+      },
+      "simulated_cost_approve_all_per_1000": 70191355.58579783,
+      "simulated_cost_per_1000": 38076737.34580095,
+      "within_capacity": false
+    },
+    "missed_fraud_double": {
+      "counts": {
+        "approve": {
+          "fraud": 1221,
+          "legitimate": 190728
+        },
+        "decline": {
+          "fraud": 394,
+          "legitimate": 685
+        },
+        "review": {
+          "fraud": 1263,
+          "legitimate": 10720
+        }
+      },
+      "decline_from": 0.2953760492615402,
+      "decline_precision": 0.36515291936978683,
+      "decline_share": 0.005263132222173444,
+      "fraud": 2878,
+      "fraud_caught": 0.5318624044475331,
+      "fraud_flagged": 0.5757470465601112,
+      "legitimate_declined": 0.003388857831229933,
+      "policy_fpr": 0.05642324608055092,
+      "review_capacity": 0.05,
+      "review_from": 0.045471989052991074,
+      "review_precision": 0.10539931569723775,
+      "review_share": 0.05845052216710323,
+      "rows": 205011,
+      "simulated_cost": {
+        "declined_legitimate": 685000000.0,
+        "missed_fraud": 13473000000.0,
+        "reviews": 599150000.0,
+        "total": 14757150000.0
+      },
+      "simulated_cost_approve_all_per_1000": 140382711.17159566,
+      "simulated_cost_per_1000": 71982235.09958002,
+      "within_capacity": false
+    },
+    "missed_fraud_half": {
+      "counts": {
+        "approve": {
+          "fraud": 1276,
+          "legitimate": 191512
+        },
+        "decline": {
+          "fraud": 36,
+          "legitimate": 18
+        },
+        "review": {
+          "fraud": 1566,
+          "legitimate": 10603
+        }
+      },
+      "decline_from": 0.7123327976465226,
+      "decline_precision": 0.6666666666666666,
+      "decline_share": 0.0002634005004609509,
+      "fraud": 2878,
+      "fraud_caught": 0.502223766504517,
+      "fraud_flagged": 0.556636553161918,
+      "legitimate_declined": 8.905027877684495e-05,
+      "policy_fpr": 0.052544611716048344,
+      "review_capacity": 0.05,
+      "review_from": 0.04870400130748749,
+      "review_precision": 0.12868764894403814,
+      "review_share": 0.05935779055757984,
+      "rows": 205011,
+      "simulated_cost": {
+        "declined_legitimate": 18000000.0,
+        "missed_fraud": 3581500000.0,
+        "reviews": 608450000.0,
+        "total": 4207950000.0
+      },
+      "simulated_cost_approve_all_per_1000": 35095677.792898916,
+      "simulated_cost_per_1000": 20525483.998419598,
+      "within_capacity": false
+    },
+    "r_0_5": {
+      "counts": {
+        "approve": {
+          "fraud": 1205,
+          "legitimate": 190424
+        },
+        "decline": {
+          "fraud": 490,
+          "legitimate": 961
+        },
+        "review": {
+          "fraud": 1183,
+          "legitimate": 10748
+        }
+      },
+      "decline_from": 0.25409332870372703,
+      "decline_precision": 0.33769813921433495,
+      "decline_share": 0.007077669003126661,
+      "fraud": 2878,
+      "fraud_caught": 0.3757817929117443,
+      "fraud_flagged": 0.5813064628214037,
+      "legitimate_declined": 0.004754295439141555,
+      "policy_fpr": 0.05792720634433764,
+      "review_capacity": 0.05,
+      "review_from": 0.04426933981478214,
+      "review_precision": 0.09915346576146174,
+      "review_share": 0.05819687724073343,
+      "rows": 205011,
+      "simulated_cost": {
+        "declined_legitimate": 961000000.0,
+        "missed_fraud": 8982500000.0,
+        "reviews": 596550000.0,
+        "total": 10540050000.0
+      },
+      "simulated_cost_approve_all_per_1000": 70191355.58579783,
+      "simulated_cost_per_1000": 51412119.349693425,
+      "within_capacity": false
+    },
+    "r_0_7": {
+      "counts": {
+        "approve": {
+          "fraud": 1234,
+          "legitimate": 190915
+        },
+        "decline": {
+          "fraud": 324,
+          "legitimate": 505
+        },
+        "review": {
+          "fraud": 1320,
+          "legitimate": 10713
+        }
+      },
+      "decline_from": 0.33526514016091824,
+      "decline_precision": 0.390832328106152,
+      "decline_share": 0.004043685460780154,
+      "fraud": 2878,
+      "fraud_caught": 0.43363446838082004,
+      "fraud_flagged": 0.5712300208478109,
+      "legitimate_declined": 0.0024983550434614834,
+      "policy_fpr": 0.055498112628813705,
+      "review_capacity": 0.05,
+      "review_from": 0.04623918559934412,
+      "review_precision": 0.10969832959361756,
+      "review_share": 0.05869441151938189,
+      "rows": 205011,
+      "simulated_cost": {
+        "declined_legitimate": 505000000.0,
+        "missed_fraud": 8150000000.0,
+        "reviews": 601650000.0,
+        "total": 9256650000.0
+      },
+      "simulated_cost_approve_all_per_1000": 70191355.58579783,
+      "simulated_cost_per_1000": 45151967.45540483,
+      "within_capacity": false
+    },
+    "r_0_8": {
+      "counts": {
+        "approve": {
+          "fraud": 1255,
+          "legitimate": 191158
+        },
+        "decline": {
+          "fraud": 234,
+          "legitimate": 286
+        },
+        "review": {
+          "fraud": 1389,
+          "legitimate": 10689
+        }
+      },
+      "decline_from": 0.405451599881053,
+      "decline_precision": 0.45,
+      "decline_share": 0.0025364492636980457,
+      "fraud": 2878,
+      "fraud_caught": 0.46740792216817234,
+      "fraud_flagged": 0.5639332870048644,
+      "legitimate_declined": 0.0014149099850098697,
+      "policy_fpr": 0.054295933865326294,
+      "review_capacity": 0.05,
+      "review_from": 0.04727420005947351,
+      "review_precision": 0.11500248385494287,
+      "review_share": 0.05891391193643268,
+      "rows": 205011,
+      "simulated_cost": {
+        "declined_legitimate": 286000000.0,
+        "missed_fraud": 7664000000.0,
+        "reviews": 603900000.0,
+        "total": 8553900000.0
+      },
+      "simulated_cost_approve_all_per_1000": 70191355.58579783,
+      "simulated_cost_per_1000": 41724102.60912829,
+      "within_capacity": false
+    },
+    "r_1_0_notebook": {
+      "counts": {
+        "approve": {
+          "fraud": 1276,
+          "legitimate": 191516
+        },
+        "decline": {
+          "fraud": 24,
+          "legitimate": 7
+        },
+        "review": {
+          "fraud": 1578,
+          "legitimate": 10610
+        }
+      },
+      "decline_from": 0.7563844945281744,
+      "decline_precision": 0.7741935483870968,
+      "decline_share": 0.0001512113984127681,
+      "fraud": 2878,
+      "fraud_caught": 0.556636553161918,
+      "fraud_flagged": 0.556636553161918,
+      "legitimate_declined": 3.4630663968773035e-05,
+      "policy_fpr": 0.05252482276520905,
+      "review_capacity": 0.05,
+      "review_from": 0.04872310109436512,
+      "review_precision": 0.12947161142106992,
+      "review_share": 0.059450468511445725,
+      "rows": 205011,
+      "simulated_cost": {
+        "declined_legitimate": 7000000.0,
+        "missed_fraud": 6380000000.0,
+        "reviews": 609400000.0,
+        "total": 6996400000.0
+      },
+      "simulated_cost_approve_all_per_1000": 70191355.58579783,
+      "simulated_cost_per_1000": 34126949.285648085,
+      "within_capacity": false
+    },
+    "review_cost_double": {
+      "counts": {
+        "approve": {
+          "fraud": 1271,
+          "legitimate": 191412
+        },
+        "decline": {
+          "fraud": 128,
+          "legitimate": 107
+        },
+        "review": {
+          "fraud": 1479,
+          "legitimate": 10614
+        }
+      },
+      "decline_from": 0.5219099426021179,
+      "decline_precision": 0.5446808510638298,
+      "decline_share": 0.0011462799557096937,
+      "fraud": 2878,
+      "fraud_caught": 0.5069840166782489,
+      "fraud_flagged": 0.5583738707435719,
+      "legitimate_declined": 0.0005293544349512449,
+      "policy_fpr": 0.05303933548703082,
+      "review_capacity": 0.05,
+      "review_from": 0.0482522413548496,
+      "review_precision": 0.1223021582733813,
+      "review_share": 0.058987078742116276,
+      "rows": 205011,
+      "simulated_cost": {
+        "declined_legitimate": 107000000.0,
+        "missed_fraud": 7094499999.999999,
+        "reviews": 1209300000.0,
+        "total": 8410799999.999999
+      },
+      "simulated_cost_approve_all_per_1000": 70191355.58579783,
+      "simulated_cost_per_1000": 41026091.28290677,
+      "within_capacity": false
+    },
+    "review_cost_half": {
+      "counts": {
+        "approve": {
+          "fraud": 1271,
+          "legitimate": 191412
+        },
+        "decline": {
+          "fraud": 128,
+          "legitimate": 107
+        },
+        "review": {
+          "fraud": 1479,
+          "legitimate": 10614
+        }
+      },
+      "decline_from": 0.5219099424779415,
+      "decline_precision": 0.5446808510638298,
+      "decline_share": 0.0011462799557096937,
+      "fraud": 2878,
+      "fraud_caught": 0.5069840166782489,
+      "fraud_flagged": 0.5583738707435719,
+      "legitimate_declined": 0.0005293544349512449,
+      "policy_fpr": 0.05303933548703082,
+      "review_capacity": 0.05,
+      "review_from": 0.04825224139624172,
+      "review_precision": 0.1223021582733813,
+      "review_share": 0.058987078742116276,
+      "rows": 205011,
+      "simulated_cost": {
+        "declined_legitimate": 107000000.0,
+        "missed_fraud": 7094499999.999999,
+        "reviews": 302325000.0,
+        "total": 7503824999.999999
+      },
+      "simulated_cost_approve_all_per_1000": 70191355.58579783,
+      "simulated_cost_per_1000": 36602060.37724805,
+      "within_capacity": false
+    }
+  },
+  "policy_label": "simulated under stated assumptions; not observed costs, losses or savings",
+  "probability_bins": [
+    {
+      "fraud_rate": 0.0,
+      "highest": 8.005644344089013e-05,
+      "lowest": 8.389182923895788e-06,
+      "mean_probability": 5.842109065385416e-05,
+      "rows": 1026
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.00010865262023346256,
+      "lowest": 8.009380078988215e-05,
+      "mean_probability": 9.456461947063715e-05,
+      "rows": 1026
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.00013166646997275766,
+      "lowest": 0.00010866965249928251,
+      "mean_probability": 0.00012055461629145882,
+      "rows": 1026
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.00015159765061356634,
+      "lowest": 0.00013167187817431092,
+      "mean_probability": 0.00014198028745055757,
+      "rows": 1026
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.00017090567762612086,
+      "lowest": 0.00015160588800683383,
+      "mean_probability": 0.00016147894978671927,
+      "rows": 1026
+    },
+    {
+      "fraud_rate": 0.0009746588693957114,
+      "highest": 0.0001894300657281911,
+      "lowest": 0.00017097938092941467,
+      "mean_probability": 0.00018053290189254807,
+      "rows": 1026
+    },
+    {
+      "fraud_rate": 0.0009746588693957114,
+      "highest": 0.00020662580763697314,
+      "lowest": 0.00018943258241382877,
+      "mean_probability": 0.00019812889862084082,
+      "rows": 1026
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.00022397624298536867,
+      "lowest": 0.00020663006450122312,
+      "mean_probability": 0.000215511759803736,
+      "rows": 1026
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.00024089586751580017,
+      "lowest": 0.00022397667745355232,
+      "mean_probability": 0.00023237459988680555,
+      "rows": 1026
+    },
+    {
+      "fraud_rate": 0.0009746588693957114,
+      "highest": 0.0002566705408866832,
+      "lowest": 0.00024089871328702994,
+      "mean_probability": 0.0002489108885060429,
+      "rows": 1026
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0002729063094124018,
+      "lowest": 0.00025668817801305366,
+      "mean_probability": 0.000264818406165517,
+      "rows": 1026
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0002889749657021268,
+      "lowest": 0.0002729131464070944,
+      "mean_probability": 0.00028105753621810136,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.0003040916976880248,
+      "lowest": 0.0002889945118882964,
+      "mean_probability": 0.00029633350088712114,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.00032086693671484756,
+      "lowest": 0.0003041131539869846,
+      "mean_probability": 0.0003125689476439421,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.0003374807781573175,
+      "lowest": 0.00032087556490528746,
+      "mean_probability": 0.0003291646052956904,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.00035295130674062314,
+      "lowest": 0.0003374921539062714,
+      "mean_probability": 0.0003450637995712946,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0003693602978735444,
+      "lowest": 0.0003529805414640985,
+      "mean_probability": 0.0003611515155141825,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0003862958381579684,
+      "lowest": 0.0003693883455656577,
+      "mean_probability": 0.0003777681891734057,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.00040209519912381975,
+      "lowest": 0.00038629735300016455,
+      "mean_probability": 0.0003941980164277789,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.0004185193565624523,
+      "lowest": 0.0004021263249133211,
+      "mean_probability": 0.00041020559016363353,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.0004349871571122099,
+      "lowest": 0.0004185267288095984,
+      "mean_probability": 0.0004270762182687816,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.000451321018709816,
+      "lowest": 0.00043504494184254394,
+      "mean_probability": 0.00044314789171725843,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.002926829268292683,
+      "highest": 0.00046793033174058474,
+      "lowest": 0.00045132231915945287,
+      "mean_probability": 0.0004595460682399099,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.003902439024390244,
+      "highest": 0.0004844933080699332,
+      "lowest": 0.00046793284046003913,
+      "mean_probability": 0.0004762016890187275,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0005003330513101423,
+      "lowest": 0.00048451034883340016,
+      "mean_probability": 0.0004925057149103766,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0005175227228019774,
+      "lowest": 0.0005003482643656798,
+      "mean_probability": 0.0005087395834619658,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0005349380758433164,
+      "lowest": 0.0005175297962625169,
+      "mean_probability": 0.0005263095937574075,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0005518741950489292,
+      "lowest": 0.0005349569594305104,
+      "mean_probability": 0.0005433208577199858,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0005694251593619248,
+      "lowest": 0.0005519012092169429,
+      "mean_probability": 0.000560540211437153,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0005866316413726258,
+      "lowest": 0.0005694401832438967,
+      "mean_probability": 0.0005782621006084459,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0006037986121437688,
+      "lowest": 0.0005866557681321605,
+      "mean_probability": 0.0005948983423758627,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0006209145176883646,
+      "lowest": 0.0006038103992549448,
+      "mean_probability": 0.000612345492730246,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.000639701651994784,
+      "lowest": 0.0006209558767703016,
+      "mean_probability": 0.0006304691749134562,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.001951219512195122,
+      "highest": 0.0006568845567455628,
+      "lowest": 0.0006397241824576683,
+      "mean_probability": 0.0006482305064749402,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.000674437657932403,
+      "lowest": 0.0006569096781710027,
+      "mean_probability": 0.0006655745027094262,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0006938848686379728,
+      "lowest": 0.0006744805521154418,
+      "mean_probability": 0.0006841943229951373,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0007124290179997828,
+      "lowest": 0.0006938855123791443,
+      "mean_probability": 0.0007031058662198722,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.000732065160608697,
+      "lowest": 0.0007124342372298864,
+      "mean_probability": 0.0007222391704225139,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0007512005990339965,
+      "lowest": 0.0007320658055896545,
+      "mean_probability": 0.0007417916272157516,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.0007719279406537272,
+      "lowest": 0.0007512123486813627,
+      "mean_probability": 0.0007615602131008539,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0007922551118897947,
+      "lowest": 0.000771940025096729,
+      "mean_probability": 0.0007823432816956968,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0008131350446755614,
+      "lowest": 0.0007922919820541052,
+      "mean_probability": 0.0008024019372381414,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.002926829268292683,
+      "highest": 0.0008336564965997773,
+      "lowest": 0.0008131354331560314,
+      "mean_probability": 0.0008234912953726441,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.0008547610622887669,
+      "lowest": 0.0008336789197964101,
+      "mean_probability": 0.0008440351614342585,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0008754199271350238,
+      "lowest": 0.0008548025127810277,
+      "mean_probability": 0.0008650565961172824,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0008967783185594991,
+      "lowest": 0.0008754434953609502,
+      "mean_probability": 0.0008859163719839261,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.0009182575987183861,
+      "lowest": 0.0008967876115197337,
+      "mean_probability": 0.000907464096268874,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.001951219512195122,
+      "highest": 0.0009404643852031214,
+      "lowest": 0.0009182814050575083,
+      "mean_probability": 0.0009295451314907449,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.000963532739749251,
+      "lowest": 0.0009404662732342972,
+      "mean_probability": 0.0009519073516994607,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.0009859067091645413,
+      "lowest": 0.0009635355418771696,
+      "mean_probability": 0.0009745232670346025,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.001951219512195122,
+      "highest": 0.001009095553686501,
+      "lowest": 0.0009859071657341567,
+      "mean_probability": 0.000997444548302412,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0010324936452687505,
+      "lowest": 0.001009143929115941,
+      "mean_probability": 0.0010204950773080254,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.0010560757561275946,
+      "lowest": 0.0010325061911732325,
+      "mean_probability": 0.0010440177900006506,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.001951219512195122,
+      "highest": 0.001080127771792283,
+      "lowest": 0.0010560819693319345,
+      "mean_probability": 0.001068049871130714,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.001104283634568326,
+      "lowest": 0.0010802102532255775,
+      "mean_probability": 0.0010921978660642906,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0011281698146803354,
+      "lowest": 0.0011043593757664727,
+      "mean_probability": 0.0011164710984308448,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.0011532599652848696,
+      "lowest": 0.0011281973570958503,
+      "mean_probability": 0.001140647949546929,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.001951219512195122,
+      "highest": 0.0011797646017249197,
+      "lowest": 0.0011532688918342582,
+      "mean_probability": 0.0011666190788242365,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.0012086824458272805,
+      "lowest": 0.0011798142695211844,
+      "mean_probability": 0.0011943307227920104,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.003902439024390244,
+      "highest": 0.0012356540528973836,
+      "lowest": 0.0012086873123957065,
+      "mean_probability": 0.0012226265762928178,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0012622411014966972,
+      "lowest": 0.00123565602766057,
+      "mean_probability": 0.001249202406479373,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.003902439024390244,
+      "highest": 0.0012902112221019335,
+      "lowest": 0.0012622787876149788,
+      "mean_probability": 0.0012758960714520763,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0013197862651576076,
+      "lowest": 0.0012902117496731424,
+      "mean_probability": 0.0013044879787125995,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.0013464493874947303,
+      "lowest": 0.0013198172901944805,
+      "mean_probability": 0.001333028967974118,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.0013737582546107796,
+      "lowest": 0.0013464988063280892,
+      "mean_probability": 0.0013601181193620153,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.001951219512195122,
+      "highest": 0.001400605935657051,
+      "lowest": 0.0013738394572280765,
+      "mean_probability": 0.0013873032596404703,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.001951219512195122,
+      "highest": 0.001431694376585635,
+      "lowest": 0.0014006223488242098,
+      "mean_probability": 0.001416133801567806,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.001951219512195122,
+      "highest": 0.001460738893285074,
+      "lowest": 0.0014316972914318882,
+      "mean_probability": 0.0014463661904823202,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.001951219512195122,
+      "highest": 0.0014913551236122036,
+      "lowest": 0.0014607439325368121,
+      "mean_probability": 0.001476379994247295,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.0015222819715103864,
+      "lowest": 0.0014913791487869976,
+      "mean_probability": 0.0015069771473738816,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0015532379949191322,
+      "lowest": 0.001522292334542763,
+      "mean_probability": 0.0015374348189874697,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.001951219512195122,
+      "highest": 0.001586468950591724,
+      "lowest": 0.001553266984946955,
+      "mean_probability": 0.0015695990635844262,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.001619464085344302,
+      "lowest": 0.001586468950591724,
+      "mean_probability": 0.0016025365397805355,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0016523017869877754,
+      "lowest": 0.001619480740222834,
+      "mean_probability": 0.001635274720952596,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.0016869558207859847,
+      "lowest": 0.0016523501983048416,
+      "mean_probability": 0.0016698797443432812,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.001951219512195122,
+      "highest": 0.0017222622340538618,
+      "lowest": 0.0016869879931716847,
+      "mean_probability": 0.0017048591655494725,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.002926829268292683,
+      "highest": 0.0017585325625500414,
+      "lowest": 0.001722276665793998,
+      "mean_probability": 0.0017401975228479756,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.002926829268292683,
+      "highest": 0.0017950848902630878,
+      "lowest": 0.0017585428621627042,
+      "mean_probability": 0.001776617549581206,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.0018348639014879042,
+      "lowest": 0.0017951139454337461,
+      "mean_probability": 0.00181466132791338,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0018742425823336517,
+      "lowest": 0.0018348683247580988,
+      "mean_probability": 0.0018547034997940357,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.0019127135644374516,
+      "lowest": 0.0018742765296853037,
+      "mean_probability": 0.0018930355151539698,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.0019529811814949505,
+      "lowest": 0.0019127445912625052,
+      "mean_probability": 0.0019320269159710504,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.002926829268292683,
+      "highest": 0.0019932161143702554,
+      "lowest": 0.0019530049802295446,
+      "mean_probability": 0.0019733030011605344,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.006829268292682927,
+      "highest": 0.0020345022312275862,
+      "lowest": 0.001993257031393414,
+      "mean_probability": 0.002013234496556159,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0020732566793640883,
+      "lowest": 0.002034516109131357,
+      "mean_probability": 0.0020540593702748572,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.002926829268292683,
+      "highest": 0.002114444822808703,
+      "lowest": 0.002073325597202025,
+      "mean_probability": 0.0020940909163197434,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.002155999274893017,
+      "lowest": 0.0021144760094255477,
+      "mean_probability": 0.002135588079559345,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.003902439024390244,
+      "highest": 0.002199716065805546,
+      "lowest": 0.0021560268445555697,
+      "mean_probability": 0.002177054378458029,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.001951219512195122,
+      "highest": 0.002246340408807057,
+      "lowest": 0.0021997966984869666,
+      "mean_probability": 0.002222654031145461,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.002291216904439064,
+      "lowest": 0.0022464116513331023,
+      "mean_probability": 0.0022686351912903024,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.001951219512195122,
+      "highest": 0.0023386955723257996,
+      "lowest": 0.0022912326325561505,
+      "mean_probability": 0.0023151177882475738,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.002926829268292683,
+      "highest": 0.002387296770435976,
+      "lowest": 0.0023387949337021485,
+      "mean_probability": 0.002363245581761608,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.002926829268292683,
+      "highest": 0.0024375738788321444,
+      "lowest": 0.002387369065998346,
+      "mean_probability": 0.002412615103092562,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.003902439024390244,
+      "highest": 0.002485421597399118,
+      "lowest": 0.002437585851410129,
+      "mean_probability": 0.0024606679985112443,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.002926829268292683,
+      "highest": 0.002534551179948552,
+      "lowest": 0.00248547144707012,
+      "mean_probability": 0.0025104563200960715,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.0025875433885449994,
+      "lowest": 0.0025346160840680754,
+      "mean_probability": 0.0025608270698033496,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.001951219512195122,
+      "highest": 0.0026394183740080512,
+      "lowest": 0.0025876403146377625,
+      "mean_probability": 0.0026136202020713008,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.001951219512195122,
+      "highest": 0.0026937899792708886,
+      "lowest": 0.0026395052981478817,
+      "mean_probability": 0.00266626945649433,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.003902439024390244,
+      "highest": 0.0027479069605568784,
+      "lowest": 0.0026938575766892736,
+      "mean_probability": 0.002720394170346651,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.00878048780487805,
+      "highest": 0.0028022730197651002,
+      "lowest": 0.002747934634233895,
+      "mean_probability": 0.002774457591953668,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.002860348126023704,
+      "lowest": 0.0028022949652661278,
+      "mean_probability": 0.002831385569298013,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.003902439024390244,
+      "highest": 0.0029195217254562866,
+      "lowest": 0.0028603747680319147,
+      "mean_probability": 0.002890088235483082,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.001951219512195122,
+      "highest": 0.002978632150641647,
+      "lowest": 0.002919530800604142,
+      "mean_probability": 0.0029494870543458644,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.003041107475883542,
+      "lowest": 0.002978662714050173,
+      "mean_probability": 0.003009671122053877,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.003105820599742626,
+      "lowest": 0.003041135046284338,
+      "mean_probability": 0.0030729288167001857,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.002926829268292683,
+      "highest": 0.0031706166562009974,
+      "lowest": 0.003105969402619313,
+      "mean_probability": 0.0031386803195165153,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0,
+      "highest": 0.0032400879389170023,
+      "lowest": 0.0031708546690181194,
+      "mean_probability": 0.003204887362318204,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.001951219512195122,
+      "highest": 0.003311852010732197,
+      "lowest": 0.003240185935222295,
+      "mean_probability": 0.0032763579772604645,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.002926829268292683,
+      "highest": 0.0033834295610338794,
+      "lowest": 0.0033118650402356176,
+      "mean_probability": 0.0033480022783403227,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.002926829268292683,
+      "highest": 0.0034549048805009863,
+      "lowest": 0.0033834734245716813,
+      "mean_probability": 0.0034179121373339523,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.002926829268292683,
+      "highest": 0.003526939068808632,
+      "lowest": 0.0034551350711184425,
+      "mean_probability": 0.0034904848667588425,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.001951219512195122,
+      "highest": 0.0036037845798719825,
+      "lowest": 0.0035269916859865247,
+      "mean_probability": 0.0035641578240804554,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.006829268292682927,
+      "highest": 0.0036787872448796888,
+      "lowest": 0.003603881327316538,
+      "mean_probability": 0.003641915907206549,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.002926829268292683,
+      "highest": 0.0037540487597255146,
+      "lowest": 0.0036787936667358467,
+      "mean_probability": 0.0037158679071356807,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.005853658536585366,
+      "highest": 0.003834415484003817,
+      "lowest": 0.0037540565888051214,
+      "mean_probability": 0.0037940770483197587,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.003921869674784362,
+      "lowest": 0.003834451608253464,
+      "mean_probability": 0.003878441493002164,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.003902439024390244,
+      "highest": 0.004007076335463489,
+      "lowest": 0.003922030956570344,
+      "mean_probability": 0.003964191335016975,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.002926829268292683,
+      "highest": 0.004091624404566896,
+      "lowest": 0.004007084482476275,
+      "mean_probability": 0.004049440023597675,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.004180347602929124,
+      "lowest": 0.004091695590418942,
+      "mean_probability": 0.004134702398063487,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.006829268292682927,
+      "highest": 0.004271273178757529,
+      "lowest": 0.004180352393879261,
+      "mean_probability": 0.004224507316739401,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.004878048780487805,
+      "highest": 0.004362115141912315,
+      "lowest": 0.004271591311989842,
+      "mean_probability": 0.004316900415561366,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.004878048780487805,
+      "highest": 0.004452620447796596,
+      "lowest": 0.0043621321063654905,
+      "mean_probability": 0.004406135746602285,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.010731707317073172,
+      "highest": 0.004550018339418205,
+      "lowest": 0.0044530928184060015,
+      "mean_probability": 0.004501034517018232,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.000975609756097561,
+      "highest": 0.004657197467823226,
+      "lowest": 0.004550067132376545,
+      "mean_probability": 0.004603877376445197,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.002926829268292683,
+      "highest": 0.004763665164963626,
+      "lowest": 0.004657226457279839,
+      "mean_probability": 0.0047100665776950235,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.005853658536585366,
+      "highest": 0.004864473448348727,
+      "lowest": 0.004763704458223161,
+      "mean_probability": 0.0048137074219224765,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.004878048780487805,
+      "highest": 0.00497820734352139,
+      "lowest": 0.004864584686650464,
+      "mean_probability": 0.004919652691903818,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.00975609756097561,
+      "highest": 0.005096807434113948,
+      "lowest": 0.004978242208487471,
+      "mean_probability": 0.005038128909842989,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.003902439024390244,
+      "highest": 0.005211437522663509,
+      "lowest": 0.005096981535429923,
+      "mean_probability": 0.005154134394660409,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.00878048780487805,
+      "highest": 0.005330835684337565,
+      "lowest": 0.005211447851062978,
+      "mean_probability": 0.00527170561932693,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.007804878048780488,
+      "highest": 0.005452337013556019,
+      "lowest": 0.005330840858778663,
+      "mean_probability": 0.0053915444344432425,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.005853658536585366,
+      "highest": 0.00558257438236287,
+      "lowest": 0.00545233816573415,
+      "mean_probability": 0.0055179762485714845,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.005853658536585366,
+      "highest": 0.005715339383870033,
+      "lowest": 0.005582576114310123,
+      "mean_probability": 0.005647778716041354,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.007804878048780488,
+      "highest": 0.005854340189877405,
+      "lowest": 0.005715355583520432,
+      "mean_probability": 0.005785766678573784,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.00878048780487805,
+      "highest": 0.0059971018911509355,
+      "lowest": 0.005854733911172305,
+      "mean_probability": 0.005924352713520198,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.006829268292682927,
+      "highest": 0.006146077817272111,
+      "lowest": 0.005997103053499153,
+      "mean_probability": 0.006070332024497458,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.00878048780487805,
+      "highest": 0.006302089728031313,
+      "lowest": 0.006146125585981488,
+      "mean_probability": 0.006223796202677327,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.004878048780487805,
+      "highest": 0.006450503838914767,
+      "lowest": 0.006302097319674738,
+      "mean_probability": 0.006377564771756014,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.006829268292682927,
+      "highest": 0.006610146327772792,
+      "lowest": 0.006450633780793524,
+      "mean_probability": 0.006529092576573592,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.005853658536585366,
+      "highest": 0.006772164853955542,
+      "lowest": 0.006610464943815952,
+      "mean_probability": 0.006690254250281204,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.004878048780487805,
+      "highest": 0.006955213236957192,
+      "lowest": 0.006772375439765499,
+      "mean_probability": 0.00686332252572106,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.004878048780487805,
+      "highest": 0.007130729522918378,
+      "lowest": 0.006955357754618807,
+      "mean_probability": 0.007042951565535141,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.006829268292682927,
+      "highest": 0.0073122642508093305,
+      "lowest": 0.007130835389230483,
+      "mean_probability": 0.007220215310172177,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.00878048780487805,
+      "highest": 0.007505758833911025,
+      "lowest": 0.007312342532286187,
+      "mean_probability": 0.007407555275970691,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.010731707317073172,
+      "highest": 0.0077152738847602875,
+      "lowest": 0.007505864699215381,
+      "mean_probability": 0.0076102600482456685,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.002926829268292683,
+      "highest": 0.007920157385064464,
+      "lowest": 0.007715350844630264,
+      "mean_probability": 0.007816989967529551,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.010731707317073172,
+      "highest": 0.008134507170472816,
+      "lowest": 0.00792024235475497,
+      "mean_probability": 0.0080212932108058,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.00878048780487805,
+      "highest": 0.008364635729003311,
+      "lowest": 0.008134624217690067,
+      "mean_probability": 0.00825146778517735,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.007804878048780488,
+      "highest": 0.00859479082399478,
+      "lowest": 0.00836499887669312,
+      "mean_probability": 0.008477841124800631,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.012682926829268294,
+      "highest": 0.008841981573444901,
+      "lowest": 0.008595229486434042,
+      "mean_probability": 0.008717664061850204,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.00878048780487805,
+      "highest": 0.00910601584140952,
+      "lowest": 0.008842451485885972,
+      "mean_probability": 0.008975358660405993,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.00975609756097561,
+      "highest": 0.009370847128514048,
+      "lowest": 0.00910613086525408,
+      "mean_probability": 0.009241985242351636,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.011707317073170732,
+      "highest": 0.009664996525574898,
+      "lowest": 0.009370948528521439,
+      "mean_probability": 0.009518954547308328,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.011707317073170732,
+      "highest": 0.009960765668357796,
+      "lowest": 0.009665331406346234,
+      "mean_probability": 0.009809454413642874,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.010731707317073172,
+      "highest": 0.010259425425959146,
+      "lowest": 0.009960850652522002,
+      "mean_probability": 0.01010894424560501,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.00975609756097561,
+      "highest": 0.01060205793417307,
+      "lowest": 0.010260325727242836,
+      "mean_probability": 0.010431131095276266,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.006829268292682927,
+      "highest": 0.010940240991963945,
+      "lowest": 0.010602131235944279,
+      "mean_probability": 0.010770621642558745,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.018536585365853658,
+      "highest": 0.011323884633820724,
+      "lowest": 0.010941102143407044,
+      "mean_probability": 0.011128816675595834,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.011707317073170732,
+      "highest": 0.011683729202504323,
+      "lowest": 0.01132442026806807,
+      "mean_probability": 0.011500235213468463,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.00975609756097561,
+      "highest": 0.012050234255684633,
+      "lowest": 0.011685047552591254,
+      "mean_probability": 0.011864286746444047,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.012682926829268294,
+      "highest": 0.012446621043493977,
+      "lowest": 0.01205061671151847,
+      "mean_probability": 0.012247907070935649,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.01951219512195122,
+      "highest": 0.012869078179702176,
+      "lowest": 0.012446647774920938,
+      "mean_probability": 0.012649658873869051,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.012682926829268294,
+      "highest": 0.013297215109290939,
+      "lowest": 0.012869149851397033,
+      "mean_probability": 0.013079419505256564,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.011707317073170732,
+      "highest": 0.013769021229162348,
+      "lowest": 0.013297803202436731,
+      "mean_probability": 0.01354200869790644,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0175609756097561,
+      "highest": 0.01428301528353737,
+      "lowest": 0.013769391469865,
+      "mean_probability": 0.01402062546924921,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0224390243902439,
+      "highest": 0.01482459802488395,
+      "lowest": 0.014283898658226157,
+      "mean_probability": 0.014547217743404428,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.012682926829268294,
+      "highest": 0.01536287884573212,
+      "lowest": 0.014826614122944837,
+      "mean_probability": 0.015089851491929832,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.011707317073170732,
+      "highest": 0.015967791752886262,
+      "lowest": 0.01536301352762709,
+      "mean_probability": 0.01566539854669079,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.025365853658536587,
+      "highest": 0.016637384160361535,
+      "lowest": 0.015968091045274857,
+      "mean_probability": 0.01629916996020557,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.01951219512195122,
+      "highest": 0.017366523524470545,
+      "lowest": 0.01663751155435428,
+      "mean_probability": 0.016999135136749076,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.023414634146341463,
+      "highest": 0.01809524107796645,
+      "lowest": 0.017366971280263876,
+      "mean_probability": 0.017719378855482693,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.018536585365853658,
+      "highest": 0.018866576098489407,
+      "lowest": 0.01809526290926322,
+      "mean_probability": 0.018468356383267253,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.021463414634146343,
+      "highest": 0.019679376757726685,
+      "lowest": 0.018868897503602988,
+      "mean_probability": 0.019283595972595415,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.027317073170731707,
+      "highest": 0.020612586171436298,
+      "lowest": 0.019679860446898845,
+      "mean_probability": 0.020133449866054146,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.02048780487804878,
+      "highest": 0.021567430986807745,
+      "lowest": 0.020613159368884637,
+      "mean_probability": 0.021086366143166627,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.03219512195121951,
+      "highest": 0.022630658681801752,
+      "lowest": 0.021569396595965906,
+      "mean_probability": 0.022102493060444275,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.02926829268292683,
+      "highest": 0.02376781574517134,
+      "lowest": 0.022631483695625676,
+      "mean_probability": 0.023196798620500277,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.024390243902439025,
+      "highest": 0.024992385280766694,
+      "lowest": 0.02376852898189208,
+      "mean_probability": 0.024374804455480712,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.02926829268292683,
+      "highest": 0.02634395049201721,
+      "lowest": 0.02499419990401558,
+      "mean_probability": 0.025646071224508172,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.04,
+      "highest": 0.027788800253965962,
+      "lowest": 0.026345193077091933,
+      "mean_probability": 0.027047172221243733,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.02926829268292683,
+      "highest": 0.02949113191379904,
+      "lowest": 0.027792288184172842,
+      "mean_probability": 0.028622309114102833,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.03902439024390244,
+      "highest": 0.031324448534989724,
+      "lowest": 0.02949473887415316,
+      "mean_probability": 0.030390323514319736,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.03414634146341464,
+      "highest": 0.03328191797034524,
+      "lowest": 0.03132729817661978,
+      "mean_probability": 0.03228796478761945,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.033170731707317075,
+      "highest": 0.03556974191533008,
+      "lowest": 0.033282462099117505,
+      "mean_probability": 0.03439831042787081,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.041951219512195125,
+      "highest": 0.03807378457145577,
+      "lowest": 0.03556981110784657,
+      "mean_probability": 0.0367796187199543,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.037073170731707315,
+      "highest": 0.04113492109780292,
+      "lowest": 0.03807414598841663,
+      "mean_probability": 0.039550664117370585,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.04097560975609756,
+      "highest": 0.04449230513597602,
+      "lowest": 0.04113637219148558,
+      "mean_probability": 0.04281331502301267,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0624390243902439,
+      "highest": 0.04835762008418493,
+      "lowest": 0.04449580107389833,
+      "mean_probability": 0.04643391170530618,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.055609756097560976,
+      "highest": 0.052685346715309056,
+      "lowest": 0.048360368841384505,
+      "mean_probability": 0.05044168512129167,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.04682926829268293,
+      "highest": 0.057913353943891965,
+      "lowest": 0.05269122751597194,
+      "mean_probability": 0.055306339993396174,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.07414634146341463,
+      "highest": 0.06391902078160477,
+      "lowest": 0.05791846622089197,
+      "mean_probability": 0.06079053154492778,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.06341463414634146,
+      "highest": 0.07095355900953565,
+      "lowest": 0.06392171207866809,
+      "mean_probability": 0.06716675768877131,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.06439024390243903,
+      "highest": 0.08017909043605709,
+      "lowest": 0.07095749906824667,
+      "mean_probability": 0.07539269629980123,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.0897560975609756,
+      "highest": 0.09169900444640783,
+      "lowest": 0.08019805500888572,
+      "mean_probability": 0.08586593894043137,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.13170731707317074,
+      "highest": 0.10700652236275887,
+      "lowest": 0.09173158961378541,
+      "mean_probability": 0.09901056941818161,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.1424390243902439,
+      "highest": 0.12773615744630218,
+      "lowest": 0.10701661244310812,
+      "mean_probability": 0.11683171790717588,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.1326829268292683,
+      "highest": 0.15774175906923765,
+      "lowest": 0.12774215390086258,
+      "mean_probability": 0.1418035642417526,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.16390243902439025,
+      "highest": 0.2072727449102159,
+      "lowest": 0.15779231609818956,
+      "mean_probability": 0.1798496909225163,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.23317073170731709,
+      "highest": 0.3035101378598891,
+      "lowest": 0.20738305045970323,
+      "mean_probability": 0.24873450247898807,
+      "rows": 1025
+    },
+    {
+      "fraud_rate": 0.36878048780487804,
+      "highest": 0.9303641052549777,
+      "lowest": 0.30364573140366863,
+      "mean_probability": 0.44643566916849425,
+      "rows": 1025
+    }
+  ],
+  "provenance": {
+    "dataset_sha256": "7bf10a37ce07e72e14c1b09e5efee3d27261baff4facc7da767b0474dcf9b809",
+    "git_commit": "adaa47462bb8240d5e9ee10f488c7f339333f890",
+    "libraries": {
+      "catboost": "1.2.10",
+      "category-encoders": "2.13.0",
+      "imbalanced-learn": "0.14.2",
+      "lightgbm": "4.6.0",
+      "mlflow": "3.19.0",
+      "numpy": "2.4.6",
+      "optuna": "5.1.0",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.1",
+      "xgboost": "2.1.4"
+    },
+    "policy_config_sha256": "f217ffbbb69e655e9a1907a064477603885b11c5b51539f10a13b36aab73e3d0",
+    "python": "3.11.9",
+    "stage_a_sampling_sha256": "7b1ce210ff191b64b718feea511d0444adb8aad2b6c9c5923d976dae75d5fad3",
+    "training_config_sha256": "363107911438e17147a5bc4aaa65d8dc4ce5d36aa1b08498d9568101ebc2e806",
+    "uncommitted_changes": true,
+    "uncommitted_code": [],
+    "uv_lock_sha256": "7fcfdc2212df5d567a243f129a0e7d02413e25caa7a27e7a8255b71ea3a99908"
+  },
+  "reason": "Roadmap R3, gate G3 approved by the owner: the single final evaluation of the frozen champion and the notebook baseline",
+  "rows": 205011,
+  "score_drift": {
+    "band": "stable",
+    "psi": 0.0047206127339329594,
+    "reference": "month-5 out-of-fold probability deciles"
+  },
+  "simple_baselines": {
+    "approve_all": {
+      "counts": {
+        "approve": {
+          "fraud": 2878,
+          "legitimate": 202133
+        },
+        "decline": {
+          "fraud": 0,
+          "legitimate": 0
+        },
+        "review": {
+          "fraud": 0,
+          "legitimate": 0
+        }
+      },
+      "decline_precision": null,
+      "decline_share": 0.0,
+      "fraud": 2878,
+      "fraud_caught": 0.0,
+      "fraud_flagged": 0.0,
+      "legitimate_declined": 0.0,
+      "policy_fpr": 0.0,
+      "review_precision": null,
+      "review_share": 0.0,
+      "rows": 205011,
+      "simulated_cost": {
+        "declined_legitimate": 0.0,
+        "missed_fraud": 14390000000.0,
+        "reviews": 0.0,
+        "total": 14390000000.0
+      },
+      "simulated_cost_per_1000": 70191355.58579783
+    },
+    "review_top_share": {
+      "counts": {
+        "approve": {
+          "fraud": 1377,
+          "legitimate": 193384
+        },
+        "decline": {
+          "fraud": 0,
+          "legitimate": 0
+        },
+        "review": {
+          "fraud": 1501,
+          "legitimate": 8749
+        }
+      },
+      "decline_precision": null,
+      "decline_share": 0.0,
+      "fraud": 2878,
+      "fraud_caught": 0.46938846421125785,
+      "fraud_flagged": 0.5215427380125087,
+      "legitimate_declined": 0.0,
+      "policy_fpr": 0.04328338272325647,
+      "review_precision": 0.1464390243902439,
+      "review_share": 0.049997317217124936,
+      "rows": 205011,
+      "simulated_cost": {
+        "declined_legitimate": 0.0,
+        "missed_fraud": 7635500000.0,
+        "reviews": 512500000.0,
+        "total": 8148000000.0
+      },
+      "simulated_cost_per_1000": 39744208.84733014
+    }
+  }
+}

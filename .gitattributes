@@ -1,0 +1,18 @@
+# Text files written for this project are stored with LF line endings.
+* text=auto eol=lf
+
+# Windows scripts keep CRLF.
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Legacy research artifacts are stored and checked out byte for byte (never normalised).
+2_Notebook/*.ipynb -text
+1_Data/*.txt -text
+
+# Binary formats.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.parquet binary
+*.zip binary

@@ -1,0 +1,48 @@
+# Dataset location, integrity expectations, temporal splits and the test lock.
+# Paths are relative to the project root. See docs/methodology/evaluation_protocol.md.
+
+dataset:
+  name: "BAF Base (NeurIPS 2022 Bank Account Fraud dataset suite)"
+  source_url: "https://www.kaggle.com/datasets/sgpjesus/bank-account-fraud-dataset-neurips-2022"
+  raw_path: "1_Data/raw/Base.csv"
+  processed_path: "1_Data/processed/base_validated.parquet"
+  # SHA-256 of Base.csv. Kaggle publishes no per-file checksum, so this was recorded after the
+  # first verified ingest (2026-12-21: 1,000,000 rows, 32 columns, 11,029 fraud cases, matching
+  # the original notebook) and is pinned from then on. File size: 213,427,735 bytes.
+  sha256: "7bf10a37ce07e72e14c1b09e5efee3d27261baff4facc7da767b0474dcf9b809"
+  # Counts printed by the original notebook (2_Notebook/credit-fraud-analytics.ipynb).
+  expected_rows: 1000000
+  expected_columns: 32
+  expected_fraud: 11029
+
+target: fraud_bool
+time_column: month
+
+# Pre-registered temporal protocol: train on months 0-4, validate on month 5,
+# final test on months 6-7 (kept untouched until the model, calibrator and
+# decision policy are frozen).
+splits:
+  train_months: [0, 1, 2, 3, 4]
+  validation_months: [5]
+  test_months: [6, 7]
+
+# Forward-in-time folds inside the training months, for tuning and early stopping.
+development_folds:
+  - fit_months: [0, 1, 2]
+    eval_months: [3]
+  - fit_months: [0, 1, 2, 3]
+    eval_months: [4]
+
+# Procedural safeguard for months 6-7 (not a security boundary; see the protocol).
+test_lock:
+  unlock_env_var: "FRAUDGUARD_UNLOCK_TEST"
+  manifest_path: "artifacts/frozen/manifest.json"
+  access_log_path: "reports/test_access_log.jsonl"
+
+reports:
+  data_dir: "reports/data"
+
+# Fairness groups used by the BAF authors: customer_age < 50 vs >= 50.
+fairness:
+  attribute: customer_age
+  threshold: 50

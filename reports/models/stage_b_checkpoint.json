@@ -1,0 +1,16 @@
+{
+  "basis": "timing pilot worst-case upper bounds (reports/models/timing_pilot.json)",
+  "estimate_hours": 21.810691930240427,
+  "exceeds_limit": true,
+  "limit_hours": 8.5,
+  "owner_approved": true,
+  "per_type_hours": {
+    "gradient_boosting": 18.710388459640154,
+    "xgboost": 3.1003034706002732
+  },
+  "shortlist": [
+    "gradient_boosting",
+    "xgboost"
+  ],
+  "shortlist_basis": "the owner's choice after the stability check changed the top two"
+}

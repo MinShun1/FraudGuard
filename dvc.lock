@@ -1,0 +1,576 @@
+schema: '2.0'
+stages:
+  validate:
+    cmd: python -m fraudguard data validate
+    deps:
+    - path: 1_Data/raw/Base.csv
+      hash: md5
+      md5: 47b16cd0c697d1c6439efc145ae70124
+      size: 213427735
+    - path: configs/data.yaml
+      hash: md5
+      md5: 045ffd31579e0b9b288354eea3a91cd4
+      size: 1857
+    - path: configs/features.yaml
+      hash: md5
+      md5: 14b08354943d3e05b9b07838c85d0c02
+      size: 5261
+    - path: src/fraudguard/config.py
+      hash: md5
+      md5: 13488143307ef24f6092c91db65fe5bd
+      size: 11455
+    - path: src/fraudguard/data/ingest.py
+      hash: md5
+      md5: 0bc5f1031fc6be131e04b24aabc73f36
+      size: 6557
+    - path: src/fraudguard/data/schema.py
+      hash: md5
+      md5: f5de3be05e86919c953ef7605295dada
+      size: 5798
+    outs:
+    - path: 1_Data/processed/base_validated.parquet
+      hash: md5
+      md5: ea48495a6502a3ec43db6087f18dfd3a
+      size: 64111429
+    - path: reports/data/validation_summary.json
+      hash: md5
+      md5: 4648e945bf282d53d64a4e75f6b14ddd
+      size: 992
+  profile:
+    cmd: python -m fraudguard data profile
+    deps:
+    - path: 1_Data/processed/base_validated.parquet
+      hash: md5
+      md5: ea48495a6502a3ec43db6087f18dfd3a
+      size: 64111429
+    - path: configs/data.yaml
+      hash: md5
+      md5: 045ffd31579e0b9b288354eea3a91cd4
+      size: 1857
+    - path: configs/features.yaml
+      hash: md5
+      md5: 14b08354943d3e05b9b07838c85d0c02
+      size: 5261
+    - path: src/fraudguard/data/missing.py
+      hash: md5
+      md5: 9ce5898c019d25c92bcd9127ba7ea19a
+      size: 2740
+    - path: src/fraudguard/data/profile.py
+      hash: md5
+      md5: a19ec3865e9c957868173b7f84b1e090
+      size: 9712
+    - path: src/fraudguard/data/splits.py
+      hash: md5
+      md5: 06a8039d44f6ed4d3ec9319cf4c88643
+      size: 9420
+    outs:
+    - path: reports/data/data_profile.json
+      hash: md5
+      md5: fa247f032bffa9b74b246aa262398a84
+      size: 9670
+    - path: reports/data/data_profile.md
+      hash: md5
+      md5: 69dde21a066af375c33f551ead153899
+      size: 4092
+  stage_a_sample:
+    cmd: python -m fraudguard features stage-a-sample
+    deps:
+    - path: 1_Data/processed/base_validated.parquet
+      hash: md5
+      md5: ea48495a6502a3ec43db6087f18dfd3a
+      size: 64111429
+    - path: configs/data.yaml
+      hash: md5
+      md5: 045ffd31579e0b9b288354eea3a91cd4
+      size: 1857
+    - path: configs/training.yaml
+      hash: md5
+      md5: c5618f5c6edec2d82b2264551872c701
+      size: 12646
+    - path: src/fraudguard/data/splits.py
+      hash: md5
+      md5: 06a8039d44f6ed4d3ec9319cf4c88643
+      size: 9420
+    - path: src/fraudguard/features/sampling.py
+      hash: md5
+      md5: 8d2bf09e071d6e1fbb5b533bc32ea7ac
+      size: 9612
+    outs:
+    - path: artifacts/samples/stage_a_fold1.npy
+      hash: md5
+      md5: ba45cd0036ceb3ff3a09bca4fb563640
+      size: 817584
+    - path: artifacts/samples/stage_a_fold2.npy
+      hash: md5
+      md5: 8e1c3df8cef459db983c50837c2fbabc
+      size: 1127808
+    - path: reports/models/stage_a_sampling.json
+      hash: md5
+      md5: c393cb670d1374d1d41b43a46fc6affe
+      size: 1842
+    - path: reports/models/stage_a_sampling.md
+      hash: md5
+      md5: 8b17217e23460e246e02237a855081b8
+      size: 1340
+  feature_checks:
+    cmd: python -m fraudguard data checks
+    deps:
+    - path: 1_Data/processed/base_validated.parquet
+      hash: md5
+      md5: ea48495a6502a3ec43db6087f18dfd3a
+      size: 64111429
+    - path: configs/data.yaml
+      hash: md5
+      md5: 045ffd31579e0b9b288354eea3a91cd4
+      size: 1857
+    - path: configs/features.yaml
+      hash: md5
+      md5: 14b08354943d3e05b9b07838c85d0c02
+      size: 5261
+    - path: configs/training.yaml
+      hash: md5
+      md5: c5618f5c6edec2d82b2264551872c701
+      size: 12646
+    - path: src/fraudguard/data/lean.py
+      hash: md5
+      md5: 123601341a6f2586369717b7a9f13989
+      size: 2083
+    - path: src/fraudguard/data/missing.py
+      hash: md5
+      md5: 9ce5898c019d25c92bcd9127ba7ea19a
+      size: 2740
+    - path: src/fraudguard/data/splits.py
+      hash: md5
+      md5: 06a8039d44f6ed4d3ec9319cf4c88643
+      size: 9420
+    - path: src/fraudguard/features/checks.py
+      hash: md5
+      md5: 542d5d0dcd5a179c302ffb20bfe008fb
+      size: 11931
+    - path: src/fraudguard/features/pipeline.py
+      hash: md5
+      md5: 4aefd72ff425b6f6d6c2f970cc49e5c0
+      size: 9265
+    outs:
+    - path: reports/data/feature_checks.json
+      hash: md5
+      md5: d0a13924ca8a9a81cc8ee9b99a31c431
+      size: 8394
+    - path: reports/data/feature_checks.md
+      hash: md5
+      md5: 692b480ac20d264b770339b9f273c863
+      size: 4315
+  month5_shift:
+    cmd: python -m fraudguard data shift
+    deps:
+    - path: 1_Data/processed/base_validated.parquet
+      hash: md5
+      md5: ea48495a6502a3ec43db6087f18dfd3a
+      size: 64111429
+    - path: configs/data.yaml
+      hash: md5
+      md5: 045ffd31579e0b9b288354eea3a91cd4
+      size: 1857
+    - path: configs/features.yaml
+      hash: md5
+      md5: 14b08354943d3e05b9b07838c85d0c02
+      size: 5261
+    - path: configs/training.yaml
+      hash: md5
+      md5: c5618f5c6edec2d82b2264551872c701
+      size: 12646
+    - path: src/fraudguard/data/diagnostics.py
+      hash: md5
+      md5: 74900fb2ed9c735e8f4c0870bad13a3e
+      size: 13993
+    - path: src/fraudguard/data/lean.py
+      hash: md5
+      md5: 123601341a6f2586369717b7a9f13989
+      size: 2083
+    - path: src/fraudguard/data/missing.py
+      hash: md5
+      md5: 9ce5898c019d25c92bcd9127ba7ea19a
+      size: 2740
+    - path: src/fraudguard/data/splits.py
+      hash: md5
+      md5: 06a8039d44f6ed4d3ec9319cf4c88643
+      size: 9420
+    - path: src/fraudguard/models/families.py
+      hash: md5
+      md5: 5cbc2171f31ad8e8ec9ea4081bcc790c
+      size: 6101
+    outs:
+    - path: reports/data/month5_shift.json
+      hash: md5
+      md5: c17a8c9f768697e23ab1e0c8bbaf7c4e
+      size: 20212
+    - path: reports/data/month5_shift.md
+      hash: md5
+      md5: 21f27925e0a79b8f23101b9b691ba63c
+      size: 6219
+  missing_codes:
+    cmd: python -m fraudguard data missing-codes
+    deps:
+    - path: 1_Data/processed/base_validated.parquet
+      hash: md5
+      md5: ea48495a6502a3ec43db6087f18dfd3a
+      size: 64111429
+    - path: configs/data.yaml
+      hash: md5
+      md5: 045ffd31579e0b9b288354eea3a91cd4
+      size: 1857
+    - path: configs/features.yaml
+      hash: md5
+      md5: 14b08354943d3e05b9b07838c85d0c02
+      size: 5261
+    - path: configs/training.yaml
+      hash: md5
+      md5: c5618f5c6edec2d82b2264551872c701
+      size: 12646
+    - path: src/fraudguard/data/lean.py
+      hash: md5
+      md5: 123601341a6f2586369717b7a9f13989
+      size: 2083
+    - path: src/fraudguard/data/splits.py
+      hash: md5
+      md5: 06a8039d44f6ed4d3ec9319cf4c88643
+      size: 9420
+    - path: src/fraudguard/evaluation/metrics.py
+      hash: md5
+      md5: 9096a4a88d2017246502776f93848d68
+      size: 5792
+    - path: src/fraudguard/features/fold_comparison.py
+      hash: md5
+      md5: f1bf925c2990c86b667936f871ab147d
+      size: 4140
+    - path: src/fraudguard/features/missing_comparison.py
+      hash: md5
+      md5: 8e7944b25c6f9c825d20c3a6230358a2
+      size: 5307
+    - path: src/fraudguard/features/pipeline.py
+      hash: md5
+      md5: 4aefd72ff425b6f6d6c2f970cc49e5c0
+      size: 9265
+    - path: src/fraudguard/models/families.py
+      hash: md5
+      md5: 5cbc2171f31ad8e8ec9ea4081bcc790c
+      size: 6101
+    outs:
+    - path: reports/data/missing_codes_comparison.json
+      hash: md5
+      md5: 92979de2554c3b400a9638d222601013
+      size: 3056
+    - path: reports/data/missing_codes_comparison.md
+      hash: md5
+      md5: 5e6e7633f4132e39f6fa3d686ab0b662
+      size: 1501
+  velocity_check:
+    cmd: python -m fraudguard data velocity-check
+    deps:
+    - path: 1_Data/processed/base_validated.parquet
+      hash: md5
+      md5: ea48495a6502a3ec43db6087f18dfd3a
+      size: 64111429
+    - path: configs/data.yaml
+      hash: md5
+      md5: 045ffd31579e0b9b288354eea3a91cd4
+      size: 1857
+    - path: configs/features.yaml
+      hash: md5
+      md5: 14b08354943d3e05b9b07838c85d0c02
+      size: 5261
+    - path: configs/training.yaml
+      hash: md5
+      md5: c5618f5c6edec2d82b2264551872c701
+      size: 12646
+    - path: src/fraudguard/data/lean.py
+      hash: md5
+      md5: 123601341a6f2586369717b7a9f13989
+      size: 2083
+    - path: src/fraudguard/data/splits.py
+      hash: md5
+      md5: 06a8039d44f6ed4d3ec9319cf4c88643
+      size: 9420
+    - path: src/fraudguard/evaluation/metrics.py
+      hash: md5
+      md5: 9096a4a88d2017246502776f93848d68
+      size: 5792
+    - path: src/fraudguard/features/fold_comparison.py
+      hash: md5
+      md5: f1bf925c2990c86b667936f871ab147d
+      size: 4140
+    - path: src/fraudguard/features/pipeline.py
+      hash: md5
+      md5: 4aefd72ff425b6f6d6c2f970cc49e5c0
+      size: 9265
+    - path: src/fraudguard/features/velocity_check.py
+      hash: md5
+      md5: 4d63a1ee3f3347578a1677457f24f98f
+      size: 8388
+    - path: src/fraudguard/models/families.py
+      hash: md5
+      md5: 5cbc2171f31ad8e8ec9ea4081bcc790c
+      size: 6101
+    outs:
+    - path: reports/data/velocity_check.json
+      hash: md5
+      md5: f9b7329ae0273b38f2368dc529401d77
+      size: 13192
+    - path: reports/data/velocity_check.md
+      hash: md5
+      md5: 3d6ecf4fb47a67877d30a84608e112bf
+      size: 2808
+  stage_a:
+    cmd: python -m fraudguard models stage-a
+    deps:
+    - path: 1_Data/processed/base_validated.parquet
+      hash: md5
+      md5: ea48495a6502a3ec43db6087f18dfd3a
+      size: 64111429
+    - path: artifacts/samples/stage_a_fold1.npy
+      hash: md5
+      md5: ba45cd0036ceb3ff3a09bca4fb563640
+      size: 817584
+    - path: artifacts/samples/stage_a_fold2.npy
+      hash: md5
+      md5: 8e1c3df8cef459db983c50837c2fbabc
+      size: 1127808
+    - path: configs/training.yaml
+      hash: md5
+      md5: c5618f5c6edec2d82b2264551872c701
+      size: 12646
+    - path: reports/models/stage_a_sampling.json
+      hash: md5
+      md5: c393cb670d1374d1d41b43a46fc6affe
+      size: 1842
+    - path: src/fraudguard/features
+      hash: md5
+      md5: c189b9a49f9ff60cc91ab46da763c47e.dir
+      size: 48725
+      nfiles: 7
+    - path: src/fraudguard/models
+      hash: md5
+      md5: a63ee9bf09b5b3acf89a1d03a8b63c74.dir
+      size: 117260
+      nfiles: 7
+    outs:
+    - path: reports/models/stage_a.json
+      hash: md5
+      md5: 6515d1cdbe4646d2890b2c8e1fc4f5c8
+      size: 20755
+    - path: reports/models/stage_a.md
+      hash: md5
+      md5: 1deef9342f4a7287fbcc09f01776d393
+      size: 1521
+  stability_check:
+    cmd: python -m fraudguard models stability
+    deps:
+    - path: configs/training.yaml
+      hash: md5
+      md5: c5618f5c6edec2d82b2264551872c701
+      size: 12646
+    - path: reports/models/stage_a.json
+      hash: md5
+      md5: 6515d1cdbe4646d2890b2c8e1fc4f5c8
+      size: 20755
+    - path: src/fraudguard/models
+      hash: md5
+      md5: a63ee9bf09b5b3acf89a1d03a8b63c74.dir
+      size: 117260
+      nfiles: 7
+    outs:
+    - path: reports/models/stability_check.json
+      hash: md5
+      md5: 9345af29573b8d3727dec5e23cb8cf9e
+      size: 4945
+    - path: reports/models/stability_check.md
+      hash: md5
+      md5: 841b3f6830a780812cee548de5331f46
+      size: 837
+  stage_b:
+    cmd: python -m fraudguard models stage-b --shortlist
+      gradient_boosting,xgboost --owner-approved
+    deps:
+    - path: 1_Data/processed/base_validated.parquet
+      hash: md5
+      md5: ea48495a6502a3ec43db6087f18dfd3a
+      size: 64111429
+    - path: configs/data.yaml
+      hash: md5
+      md5: 045ffd31579e0b9b288354eea3a91cd4
+      size: 1857
+    - path: configs/features.yaml
+      hash: md5
+      md5: 14b08354943d3e05b9b07838c85d0c02
+      size: 5261
+    - path: configs/training.yaml
+      hash: md5
+      md5: c5618f5c6edec2d82b2264551872c701
+      size: 12646
+    - path: reports/models/stability_check.json
+      hash: md5
+      md5: 9345af29573b8d3727dec5e23cb8cf9e
+      size: 4945
+    - path: reports/models/timing_pilot.json
+      hash: md5
+      md5: d22ff99607949a5898b9fa17aa90d132
+      size: 52370
+    - path: src/fraudguard/data/lean.py
+      hash: md5
+      md5: 123601341a6f2586369717b7a9f13989
+      size: 2083
+    - path: src/fraudguard/data/splits.py
+      hash: md5
+      md5: ce9b53731d4d2cc9e0fe70552e9b7f83
+      size: 9503
+    - path: src/fraudguard/evaluation
+      hash: md5
+      md5: 8113312ad5fc463219d941785f260d42.dir
+      size: 32429
+      nfiles: 7
+    - path: src/fraudguard/features
+      hash: md5
+      md5: 6335c5e451387457e63192dab6bc066f.dir
+      size: 48742
+      nfiles: 7
+    - path: src/fraudguard/models
+      hash: md5
+      md5: 500a4ea6b181ab01be979640c18dc61b.dir
+      size: 171468
+      nfiles: 8
+    outs:
+    - path: reports/models/stage_b_checkpoint.json
+      hash: md5
+      md5: 2983648a75bc546e2ee817bbeedbac23
+      size: 458
+    - path: reports/models/stage_b_checkpoint.md
+      hash: md5
+      md5: 31d0b456f13016c48a79a5f8f5c2bfc4
+      size: 304
+    - path: reports/models/tuning.json
+      hash: md5
+      md5: 8d61892027cc2f4339bfe7dcd154c2cc
+      size: 640382
+    - path: reports/models/tuning.md
+      hash: md5
+      md5: 9b0e9e90b4403893cc8751f045ebe843
+      size: 910
+  stage_c:
+    cmd: python -m fraudguard models stage-c
+    deps:
+    - path: configs/training.yaml
+      hash: md5
+      md5: c5618f5c6edec2d82b2264551872c701
+      size: 12646
+    - path: reports/models/tuning.json
+      hash: md5
+      md5: 8d61892027cc2f4339bfe7dcd154c2cc
+      size: 640382
+    - path: src/fraudguard/evaluation
+      hash: md5
+      md5: 8113312ad5fc463219d941785f260d42.dir
+      size: 32429
+      nfiles: 7
+    - path: src/fraudguard/models
+      hash: md5
+      md5: 500a4ea6b181ab01be979640c18dc61b.dir
+      size: 171468
+      nfiles: 8
+    outs:
+    - path: artifacts/models
+      hash: md5
+      md5: 772b60a2d1a78cbb5221a1e5f8290cae.dir
+      size: 3098310
+      nfiles: 12
+    - path: reports/models/selection.json
+      hash: md5
+      md5: c8e3c7c34dfbff028cf8b5d1564c3577
+      size: 15260
+    - path: reports/models/selection.md
+      hash: md5
+      md5: 7f2ead9ff5f24f0ee1f084dd71851765
+      size: 1650
+  decision:
+    cmd: python -m fraudguard decision fit
+    deps:
+    - path: 1_Data/processed/base_validated.parquet
+      hash: md5
+      md5: ea48495a6502a3ec43db6087f18dfd3a
+      size: 64111429
+    - path: artifacts/models
+      hash: md5
+      md5: 772b60a2d1a78cbb5221a1e5f8290cae.dir
+      size: 3098310
+      nfiles: 12
+    - path: configs/data.yaml
+      hash: md5
+      md5: 045ffd31579e0b9b288354eea3a91cd4
+      size: 1857
+    - path: configs/features.yaml
+      hash: md5
+      md5: 14b08354943d3e05b9b07838c85d0c02
+      size: 5261
+    - path: configs/policy.yaml
+      hash: md5
+      md5: c8f4aa04f6210abf07b6f79c9077ded3
+      size: 2896
+    - path: configs/training.yaml
+      hash: md5
+      md5: 1486e1848b7463cd8ba00d9c93e67980
+      size: 12724
+    - path: reports/models/notebook_baseline.json
+      hash: md5
+      md5: 70a46d2497ee82a26f450065e522f1d7
+      size: 3981
+    - path: reports/models/selection.json
+      hash: md5
+      md5: c8e3c7c34dfbff028cf8b5d1564c3577
+      size: 15260
+    - path: src/fraudguard/decision
+      hash: md5
+      md5: 07a70b7be33119656e5fbef073e336f8.dir
+      size: 38287
+      nfiles: 6
+    - path: src/fraudguard/evaluation
+      hash: md5
+      md5: 8113312ad5fc463219d941785f260d42.dir
+      size: 32429
+      nfiles: 7
+    outs:
+    - path: artifacts/decision
+      hash: md5
+      md5: fd7aaa38d0bab4da3021b34d477b5517.dir
+      size: 6399
+      nfiles: 3
+    - path: reports/decision/decision.json
+      hash: md5
+      md5: 2aa5bee844bc99038c58a870739f8d67
+      size: 35846
+    - path: reports/decision/decision.md
+      hash: md5
+      md5: 691c477aa5e5c1428404407952120be9
+      size: 5407
+  final_evaluation:
+    cmd: python -m fraudguard decision final
+    deps:
+    - path: 1_Data/processed/base_validated.parquet
+      hash: md5
+      md5: ea48495a6502a3ec43db6087f18dfd3a
+      size: 64111429
+    - path: artifacts/frozen/manifest.json
+      hash: md5
+      md5: 141b17624f4dbb8ab816efddc514d353
+      size: 6020
+    - path: src/fraudguard/evaluation/final.py
+      hash: md5
+      md5: 617943c6fb276366db152576a0a7441c
+      size: 22109
+    outs:
+    - path: reports/final/final_evaluation.json
+      hash: md5
+      md5: 90d042b8278c242ab9b5e44356683172
+      size: 80194
+    - path: reports/final/final_evaluation.md
+      hash: md5
+      md5: 6fe2ea28426a5b8b841db9babb5465ed
+      size: 5637

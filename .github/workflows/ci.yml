@@ -1,0 +1,48 @@
+name: CI
+
+# Lint, repository safety and unit tests. Tests use synthetic data only: the BAF dataset
+# is never downloaded or stored in CI (see docs/data_licence.md). No model training here.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, safety checks and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Install uv and Python 3.11
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.11"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked
+
+      - name: Legacy environment lockfile is up to date
+        run: uv lock --check --project envs/legacy
+
+      - name: Ruff lint
+        run: uv run ruff check .
+
+      - name: Ruff format check
+        run: uv run ruff format --check .
+
+      - name: Repository safety (no data, models or secrets; legacy files unchanged)
+        run: uv run python scripts/check_repo_safety.py --all
+
+      - name: Unit tests (synthetic data only)
+        run: uv run pytest

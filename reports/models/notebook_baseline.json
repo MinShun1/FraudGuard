@@ -1,0 +1,128 @@
+{
+  "candidate": false,
+  "caveats": [
+    "The CatBoost parameters come from the notebook's search, whose training sample included month 5 (all 1,411 fraud cases), the month scored here.",
+    "The 0.073 threshold was chosen in the notebook on a sample of months 6-7, the final test months.",
+    "The notebook's design choices followed an exploration of all eight months.",
+    "The recipe keeps the notebook's SMOTE step on encoded data, which creates rows no real application can have.",
+    "Retraining on months 0-4 removes the overlap between fitting and evaluation rows. It does not remove the influence of months 5-7 on these choices, which most likely favours the baseline."
+  ],
+  "config_label": "Legacy reference: contains the original's invalid SMOTE step; never a candidate, never selected, never frozen",
+  "estimate_label": "month-5 development estimates, not independent performance",
+  "eval_months": [
+    5
+  ],
+  "fit_months": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "intervals": {
+    "pr_auc": {
+      "confidence": 0.95,
+      "estimate": 0.18124841884289938,
+      "high": 0.20285424205750596,
+      "low": 0.16260852981853094,
+      "resamples": 1000
+    },
+    "recall_at_fpr": {
+      "confidence": 0.95,
+      "estimate": 0.5237420269312544,
+      "high": 0.5506732813607371,
+      "low": 0.4975017717930546,
+      "resamples": 1000
+    },
+    "roc_auc": {
+      "confidence": 0.95,
+      "estimate": 0.8890260038008861,
+      "high": 0.8965616645170498,
+      "low": 0.8803339789937639,
+      "resamples": 1000
+    }
+  },
+  "label": "historical baseline with known selection leakage",
+  "metrics": {
+    "achieved_fpr": 0.04999491145939344,
+    "detected_fraud": 739,
+    "eval_fraud": 1411,
+    "eval_rows": 119323,
+    "pr_auc": 0.18124841884289938,
+    "raw_score_threshold": 0.9154673833590747,
+    "recall_at_fpr": 0.5237420269312544,
+    "roc_auc": 0.8890260038008861
+  },
+  "notebook_thresholds": [
+    {
+      "flagged_share": 0.19347485396780167,
+      "fpr": 0.18633387611099803,
+      "precision": 0.04829766958329724,
+      "recall": 0.7902197023387668,
+      "threshold": 0.5
+    },
+    {
+      "flagged_share": 0.4781391684754825,
+      "fpr": 0.4724540335165208,
+      "precision": 0.02357457101291781,
+      "recall": 0.9532246633593197,
+      "threshold": 0.073
+    }
+  ],
+  "params": {
+    "border_count": 128,
+    "class_weights": [
+      1,
+      10
+    ],
+    "depth": 10,
+    "eval_metric": "AUC",
+    "iterations": 500,
+    "l2_leaf_reg": 1,
+    "learning_rate": 0.1
+  },
+  "provenance": {
+    "dataset_sha256": "7bf10a37ce07e72e14c1b09e5efee3d27261baff4facc7da767b0474dcf9b809",
+    "git_commit": "01d831ad7da033a0b8e1c61fa5fc495ac1ae2d7d",
+    "libraries": {
+      "catboost": "1.2.10",
+      "category-encoders": "2.13.0",
+      "imbalanced-learn": "0.14.2",
+      "lightgbm": "4.6.0",
+      "mlflow": "3.19.0",
+      "numpy": "2.4.6",
+      "optuna": "5.1.0",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.1",
+      "xgboost": "2.1.4"
+    },
+    "policy_config_sha256": "f217ffbbb69e655e9a1907a064477603885b11c5b51539f10a13b36aab73e3d0",
+    "python": "3.11.9",
+    "stage_a_sampling_sha256": "7b1ce210ff191b64b718feea511d0444adb8aad2b6c9c5923d976dae75d5fad3",
+    "training_config_sha256": "4c94d3f612818dd56cf2ef79ad4b5c5adc37f1908f0e8b64ed23cefeb44186be",
+    "uncommitted_changes": true,
+    "uncommitted_code": [],
+    "uv_lock_sha256": "bb5245f6585d82685564e553adcca91dea9485dab3e9240da89a9ba71fe060db"
+  },
+  "resources": {
+    "budget_gib": 5.27,
+    "peak_gib": 1.217,
+    "wall_seconds": 40.7,
+    "watchdog_gib": 5.77
+  },
+  "script_sha256": "fdcc74dd9b913536655e1fe1f8d3a9644afe9a1d2693c327f57dcc123dcacf80",
+  "stage": "notebook_baseline",
+  "training": {
+    "iterations": 500,
+    "latency": {
+      "ms_per_1000_rows": 6.789530000241939,
+      "repeats": 5,
+      "rows": 10000,
+      "seed": 11,
+      "threads": 8,
+      "warmup": 1
+    },
+    "train_fraud": 13480,
+    "train_rows": 26960
+  }
+}

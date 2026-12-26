@@ -1,0 +1,44 @@
+{
+  "counts": {
+    "columns": 32,
+    "fraud": 11029,
+    "rows": 1000000
+  },
+  "dataset": "BAF Base (NeurIPS 2022 Bank Account Fraud dataset suite)",
+  "expected_counts": {
+    "columns": 32,
+    "fraud": 11029,
+    "rows": 1000000
+  },
+  "package_versions": {
+    "fraudguard": "0.1.0",
+    "pandas": "2.3.3",
+    "pandera": "0.37.1",
+    "pyarrow": "26.0.1"
+  },
+  "raw_file": "1_Data/raw/Base.csv",
+  "sha256": "7bf10a37ce07e72e14c1b09e5efee3d27261baff4facc7da767b0474dcf9b809",
+  "sha256_pinned": true,
+  "validation": {
+    "hard_errors": [],
+    "n_columns": 32,
+    "n_rows": 1000000,
+    "passed": true,
+    "range_flags": [
+      {
+        "column": "prev_address_months_count",
+        "documented_max": 380.0,
+        "documented_min": -1.0,
+        "n_above": 2,
+        "n_below": 0
+      },
+      {
+        "column": "proposed_credit_limit",
+        "documented_max": 2000.0,
+        "documented_min": 200.0,
+        "n_above": 41,
+        "n_below": 163
+      }
+    ]
+  }
+}

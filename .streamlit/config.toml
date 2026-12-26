@@ -1,0 +1,33 @@
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
+
+[server]
+address = "localhost"
+# Serves app/static, which holds the display font.
+enableStaticServing = true
+
+# The Operation Room look. The rest of it is in app/design.py and app/static/style.css.
+[theme]
+base = "dark"
+primaryColor = "#D93A46"
+backgroundColor = "#111111"
+secondaryBackgroundColor = "#292929"
+textColor = "#F0E8D8"
+linkColor = "#C49A52"
+borderColor = "#45413C"
+dataframeBorderColor = "#45413C"
+codeTextColor = "#D3AC68"
+codeBackgroundColor = "#292929"
+baseRadius = "none"
+headingFont = "Barlow Condensed, Arial Narrow, sans-serif"
+headingFontWeights = [700, 700, 700, 700, 700, 700]
+chartCategoricalColors = ["#D93A46", "#BD934B", "#A79F92"]
+
+# SIL Open Font License 1.1, see app/static/fonts/OFL.txt
+[[theme.fontFaces]]
+family = "Barlow Condensed"
+url = "app/static/fonts/BarlowCondensed-Bold.ttf"
+weight = 700

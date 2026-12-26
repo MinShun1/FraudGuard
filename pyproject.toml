@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fraudguard"
+version = "0.1.0"
+description = "FraudGuard: bank account opening fraud detection, risk analytics and MLOps platform (portfolio project)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "MinShun1" }]
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "numpy>=1.26,<3",
+    "pandas>=2.2,<3",
+    "pyarrow>=16",
+    "pandera>=0.20",
+    "pydantic>=2.7,<3",
+    "pyyaml>=6.0",
+    # Phase 2 modelling stack. CatBoost, XGBoost and LightGBM are pinned to the versions of the
+    # legacy environment (envs/legacy) so uv can share the installed files between the two.
+    "catboost==1.2.10",
+    "xgboost==2.1.4",
+    "lightgbm==4.6.0",
+    "scikit-learn>=1.6",
+    "imbalanced-learn>=0.13",
+    "category-encoders>=2.8",
+    "optuna>=4.0",
+    "mlflow>=3.0",
+    "matplotlib>=3.9",
+    "joblib>=1.4",
+    "psutil>=6",
+    # The application (roadmap R4).
+    "streamlit>=1.69,<2",
+]
+
+[project.scripts]
+fraudguard = "fraudguard.__main__:main"
+
+[dependency-groups]
+dev = [
+    "dvc>=3.50",
+    "pre-commit>=3.7",
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fraudguard"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["2_Notebook", "envs/legacy/.venv", ".uv-cache"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PTH", "N"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# The real-data checks are opt-in: `uv run pytest -m data` (decision 100). An -m on the command
+# line replaces the one below, so any other -m expression must also exclude "data".
+addopts = "-ra --strict-markers -m 'not data'"
+markers = [
+    "data: opt-in; loads the real BAF dataset, all months and labels (skipped when absent)",
+]

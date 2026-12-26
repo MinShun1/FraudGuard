@@ -1,0 +1,35 @@
+# Pinned environment for re-running the original notebook (legacy baseline).
+# Not part of the fraudguard package. See envs/legacy/README.md.
+[project]
+name = "fraudguard-legacy-env"
+version = "0.0.0"
+description = "Environment for reproducing 2_Notebook/credit-fraud-analytics.ipynb."
+requires-python = "==3.11.*"
+dependencies = [
+    # Pinned by the notebook's own first cell (commented out there; the run's deprecation
+    # warning confirms imbalanced-learn 0.10-0.11 was used).
+    "scikit-learn==1.3.2",
+    "imbalanced-learn==0.11.0",
+    # scikit-learn 1.3.2 predates NumPy 2 and SciPy 1.12.
+    "numpy>=1.24,<2",
+    "scipy>=1.10,<1.12",
+    "pandas>=2.1,<2.3",
+    "category-encoders>=2.6,<2.7",
+    # LightGBM 4.7 crashes (native access violation) with NumPy 1.26 here; the original run
+    # (November 2025) predates 4.7 anyway.
+    "lightgbm>=4.5,<4.7",
+    "xgboost>=2,<3",
+    "catboost>=1.2,<1.3",
+    "matplotlib>=3.7,<3.9",
+    "seaborn>=0.13,<0.14",
+    "pyomo>=6.8",
+    "highspy>=1.7",
+    # Notebook execution.
+    "ipykernel>=6.29",
+    "nbclient>=0.10",
+    "nbformat>=5.10",
+    "pyyaml>=6.0",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,261 @@
+# Phase 2 training configuration, pre-registered before any model is trained.
+# Source of every rule: docs/plans/phase2_plan.md (approved revision 5) and
+# docs/methodology/evaluation_protocol.md, amendment A1. Validated by fraudguard.training_config.
+# Changing a value after Stage A has started requires a dated protocol amendment.
+
+version: 1
+seed: 42          # the original notebook's random_state
+threads: 8        # fixed thread count (8 physical cores): reproducibility and headroom
+lean_dtypes: true # float32 numbers and pandas categories in every job (standard setup, not a fallback)
+
+data:
+  excluded_columns: [month]               # time index, never a feature
+  dropped_features: [device_fraud_count]  # constant 0 in the Base file
+
+metrics:
+  primary: recall_at_fpr  # highest recall with empirical FPR <= max_fpr; tied scores never split; no interpolation
+  max_fpr: 0.05
+  tie_rule: [paired_bootstrap_interval, average_precision, simpler_pipeline, inference_latency]
+  bootstrap:
+    resamples: 1000
+    confidence: 0.95
+    stratified: true      # fraud and legitimate rows resampled separately
+    seed: 2026
+
+stage_a:
+  sample:
+    legitimate_fraction: 0.25  # all fraud + 25% of legitimate rows of each fold's fit months
+    seed: 42
+  evaluation_months_sampled: false
+  missing_codes: mapped
+  shortlist_size: 2
+  stability_check:
+    top_k: 4
+    fold: 2                    # fit months 0-3 (full data), evaluate month 4
+    on_shortlist_change: stop_and_ask
+
+# The ten model types of the original notebook (cell 23). stage_a_params are the notebook's own
+# settings; only library renames are adapted in code (BalancedBagging base_estimator -> estimator;
+# XGBoost's removed use_label_encoder; AdaBoost's SAMME, the only algorithm in scikit-learn >= 1.6).
+# search_space and tuning_fixed apply if a type is shortlisted for Stage B. worst_case_params is
+# the most expensive point of each search space, used only by the timing and memory pilot.
+model_types:
+  random_forest:
+    notebook_name: RandomForest
+    preprocessing: impute_onehot
+    stage_a_params: {n_estimators: 300, max_depth: 10, class_weight: balanced}
+    tuning_fixed: {n_estimators: 300}
+    search_space:
+      max_depth: {type: int, low: 8, high: 20}
+      min_samples_leaf: {type: int, low: 5, high: 200, log: true}
+      max_features: {type: categorical, choices: [sqrt, 0.3, 0.5]}
+    worst_case_params: {n_estimators: 300, max_depth: 20, min_samples_leaf: 5, max_features: 0.5}
+  extra_trees:
+    notebook_name: ExtraTrees
+    preprocessing: impute_onehot
+    stage_a_params: {n_estimators: 300, max_depth: 10, class_weight: balanced}
+    tuning_fixed: {n_estimators: 300}
+    search_space:
+      max_depth: {type: int, low: 8, high: 20}
+      min_samples_leaf: {type: int, low: 5, high: 200, log: true}
+      max_features: {type: categorical, choices: [sqrt, 0.3, 0.5]}
+    worst_case_params: {n_estimators: 300, max_depth: 20, min_samples_leaf: 5, max_features: 0.5}
+  gradient_boosting:
+    notebook_name: GradientBoosting
+    preprocessing: impute_onehot
+    stage_a_params: {n_estimators: 300, learning_rate: 0.05, max_depth: 3}
+    tuning_fixed: {}
+    search_space:
+      n_estimators: {type: int, low: 100, high: 500}
+      learning_rate: {type: float, low: 0.02, high: 0.2, log: true}
+      max_depth: {type: int, low: 2, high: 5}
+      subsample: {type: float, low: 0.5, high: 1.0}
+    worst_case_params: {n_estimators: 500, learning_rate: 0.02, max_depth: 5, subsample: 1.0}
+  adaboost:
+    notebook_name: AdaBoost
+    preprocessing: impute_onehot
+    stage_a_params: {n_estimators: 500, learning_rate: 0.05}
+    tuning_fixed: {}
+    search_space:
+      n_estimators: {type: int, low: 100, high: 500}
+      learning_rate: {type: float, low: 0.02, high: 1.0, log: true}
+    worst_case_params: {n_estimators: 500, learning_rate: 0.02}
+  logistic_regression:
+    notebook_name: LogisticRegression
+    preprocessing: impute_onehot_scale
+    stage_a_params: {max_iter: 2000, class_weight: balanced}
+    tuning_fixed: {max_iter: 2000}
+    search_space:
+      C: {type: float, low: 0.001, high: 10.0, log: true}
+    worst_case_params: {max_iter: 2000, C: 10.0}
+  knn:
+    notebook_name: KNN
+    preprocessing: impute_onehot_scale
+    stage_a_params: {n_neighbors: 5, weights: distance}
+    tuning_fixed: {}
+    search_space:
+      n_neighbors: {type: int, low: 5, high: 101, log: true}
+      weights: {type: categorical, choices: [uniform, distance]}
+    worst_case_params: {n_neighbors: 101, weights: distance}
+  balanced_bagging:
+    notebook_name: BalancedBagging
+    preprocessing: impute_onehot
+    stage_a_params: {n_estimators: 100, sampling_strategy: auto, replacement: false, estimator_max_depth: 6}
+    tuning_fixed: {sampling_strategy: auto, replacement: false}
+    search_space:
+      n_estimators: {type: int, low: 50, high: 200}
+      estimator_max_depth: {type: int, low: 4, high: 12}
+    worst_case_params: {n_estimators: 200, estimator_max_depth: 12, sampling_strategy: auto, replacement: false}
+  catboost:
+    notebook_name: CatBoost
+    preprocessing: native
+    stage_a_params: {iterations: 500, learning_rate: 0.1, depth: 6, class_weights: [1, 15], eval_metric: AUC}
+    tuning_fixed: {iterations: 2000, eval_metric: AUC}
+    search_space:
+      depth: {type: int, low: 4, high: 8}
+      learning_rate: {type: float, low: 0.02, high: 0.2, log: true}
+      l2_leaf_reg: {type: float, low: 1.0, high: 10.0, log: true}
+      border_count: {type: categorical, choices: [64, 128, 254]}
+    worst_case_params: {iterations: 2000, eval_metric: AUC, depth: 8, learning_rate: 0.02, l2_leaf_reg: 1.0, border_count: 254}
+  lightgbm:
+    notebook_name: LightGBM
+    preprocessing: native
+    stage_a_params: {n_estimators: 500, learning_rate: 0.05, max_depth: -1, class_weight: balanced}
+    tuning_fixed: {n_estimators: 3000, subsample_freq: 1}
+    search_space:
+      num_leaves: {type: int, low: 15, high: 255, log: true}
+      learning_rate: {type: float, low: 0.02, high: 0.2, log: true}
+      min_child_samples: {type: int, low: 20, high: 500, log: true}
+      colsample_bytree: {type: float, low: 0.5, high: 1.0}
+      subsample: {type: float, low: 0.5, high: 1.0}
+      reg_lambda: {type: float, low: 0.001, high: 10.0, log: true}
+    worst_case_params: {n_estimators: 3000, subsample_freq: 1, num_leaves: 255, learning_rate: 0.02, min_child_samples: 20, colsample_bytree: 1.0, subsample: 1.0, reg_lambda: 0.001}
+  xgboost:
+    notebook_name: XGBoost
+    preprocessing: native
+    stage_a_params: {n_estimators: 500, learning_rate: 0.05, max_depth: 6, scale_pos_weight: 15, eval_metric: auc}
+    tuning_fixed: {n_estimators: 3000, eval_metric: auc}
+    search_space:
+      max_depth: {type: int, low: 3, high: 8}
+      learning_rate: {type: float, low: 0.02, high: 0.2, log: true}
+      min_child_weight: {type: float, low: 1.0, high: 20.0, log: true}
+      subsample: {type: float, low: 0.5, high: 1.0}
+      colsample_bytree: {type: float, low: 0.5, high: 1.0}
+      reg_lambda: {type: float, low: 0.001, high: 10.0, log: true}
+    worst_case_params: {n_estimators: 3000, eval_metric: auc, max_depth: 8, learning_rate: 0.02, min_child_weight: 1.0, subsample: 1.0, colsample_bytree: 1.0, reg_lambda: 0.001}
+
+strategies:
+  s1_original_corrected:
+    description: "Original recipe without SMOTE: legitimate undersampled to 2x fraud, target + one-hot encoding, RobustScaler, class weights"
+    legitimate_per_fraud: 2
+    smote: false                       # no SMOTE and no SMOTENC in Phase 2 (decision A)
+    missing_codes: raw                 # as in the notebook
+    categoricals: target_and_onehot
+    target_encoded_columns: [payment_type, employment_status, housing_status, device_os]  # notebook cell 19
+    one_hot_columns: [source]
+    scaling: robust
+    fraud_class_weights: [10, 15, 20]  # the notebook's grid [[1,10],[1,15],[1,20]]
+  s2_full_data:
+    description: "All fit-month rows, per-feature missing mapping, native categories where supported (else one-hot), class weighting tuned"
+    missing_codes: mapped
+    categoricals: native_or_onehot
+    class_weighting_options: [none, balanced, sqrt_balanced]
+  s3_undersampled_corrected:
+    description: "All fraud plus legitimate rows at a tuned ratio; prior correction logit(p) = logit(p_s) + ln(beta); no class weights"
+    missing_codes: mapped
+    categoricals: native_or_onehot
+    legitimate_per_fraud_options: [5, 10, 20]
+    class_weighting: none              # validation rejects any other value: corrections must not stack
+    prior_correction: log_beta         # applied exactly once, inside the model wrapper
+    output_label: "prior-corrected, uncalibrated"
+
+legacy_reference:
+  label: "Legacy reference: contains the original's invalid SMOTE step; never a candidate, never selected, never frozen"
+  candidate: false
+  model_type: catboost
+  params: {iterations: 500, learning_rate: 0.1, depth: 10, l2_leaf_reg: 1, border_count: 128, class_weights: [1, 10], eval_metric: AUC}
+  legitimate_per_fraud: 2
+  smote: true
+  smote_seed: 42
+  missing_codes: raw
+  categoricals: target_and_onehot
+  target_encoded_columns: [payment_type, employment_status, housing_status, device_os]
+  one_hot_columns: [source]
+  scaling: robust
+  notebook_thresholds: [0.5, 0.073]  # applied unchanged on month 5 and the test months (rung 2)
+
+tuning:
+  sampler: tpe
+  seed: 42
+  pruning: false              # every trial completes both folds before it is scored
+  max_trials: 25
+  min_trials: 10
+  time_limit_minutes: 45      # no new trial starts after this ...
+  min_trials_policy: extend_time_limit  # ... unless fewer than min_trials have completed (reported)
+  n_jobs: 1
+  objective: mean_recall_at_fpr_over_folds
+  early_stopping:
+    applies_to: [catboost, lightgbm, xgboost]  # other types tune their size inside the search space
+    metric: roc_auc           # rank-based, like every selection step
+    data: fold_evaluation_month
+    patience: 100
+
+# Inference latency recorded in every saved model's metadata (owner decision after M3) and used
+# by the tie rule's last step (protocol A1.10): end-to-end scoring (preprocessing, model and any
+# prior correction) of a fixed, seeded sample of the job's evaluation rows, in one process with
+# the configured thread count; median of the timed repeats after untimed warm-up runs.
+latency:
+  rows: 10000
+  repeats: 5
+  warmup: 1
+  seed: 11
+
+# Owner decision 2026-12-21 (after M1): after the stability check, the shortlist and the Stage B
+# time estimate (from the timing pilot) are reported; above this estimate, stop and ask before
+# Stage B starts.
+stage_b_checkpoint:
+  report_after: stability_check
+  max_estimated_hours: 8.5
+  on_exceed: stop_and_ask
+
+stage_c:
+  finalists: 6
+  training_data: full_training_months    # months 0-4, never sampled for memory reasons
+  iteration_rule: mean_best_iteration_over_folds
+
+calibration:
+  method: platt
+  penalty: none
+  input: raw_log_odds
+  folds: 5
+  seed: 7
+  policy_fitting_uses: out_of_fold   # no nested cross-fitting (protocol A2.1)
+
+# Not run (protocol A2.2). Kept because the timing pilot's budget reads it.
+leakage_diagnostic:
+  label: "Controlled diagnostic on development months with a comparable model; measures each mechanism separately and does not decompose the original notebook's gap"
+  recipe: legacy_reference
+  months: [0, 1, 2, 3, 4]
+  split_seeds: [11, 12, 13, 14, 15]
+  bootstrap: two_sample_stratified
+  d1: {month: 3, split: halves, in_sample_group: fitted_original_rows_only, holdout_group: all_of_b, main_metrics: [roc_auc, recall_at_fpr]}
+  d2: {month: 4, split: halves, threshold_rules: [precision_at_least_0_55, fpr_at_most_0_05], unattainable: report_not_attainable}
+  d3: {undersampled_fraud_share: 0.387}
+
+resources:
+  memory_margin_gb: 1.0         # budget B = RAM available when a job starts - margin ...
+  memory_cap_gb: 8.0            # ... capped here
+  min_available_gb: 2.0         # below this, no job starts: the runner pauses and reports
+  watchdog_tolerance_gb: 0.5    # a running job is stopped above B + tolerance ("aborted: memory")
+  projection_safety_factor: 1.3 # projected peak = linear fit in training rows x factor
+  sample_interval_seconds: 0.5
+  max_parallel_jobs: 1          # one heavy job at a time; threads inside a model only
+  on_budget_exceeded: stop_and_ask  # never shrink a sample, skip a job or change a method
+  sklearn_working_memory_mb: 256
+
+pilot:
+  fold: 2                       # fit months 0-3, evaluate month 4; month 5 is not loaded
+  seed: 42
+  stage_a_sizes: [35000, 140000]    # training rows at the Stage A class mix (fold 2's Stage A sample: 140,960)
+  worst_case_sizes: [30000, 100000] # training rows at the natural class mix of months 0-3
+  job_time_limit_minutes: 30

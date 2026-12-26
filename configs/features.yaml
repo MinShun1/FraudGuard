@@ -1,0 +1,139 @@
+# Column specification for the BAF "Base" dataset (NeurIPS 2022), in file order.
+#
+# Source: "BAF Dataset Suite Datasheet" (Jesus et al., 2022), answer A7. Category lists are
+# the values seen in the original notebook's outputs. "range" is the datasheet's documented
+# range; values outside it are reported as soft flags, not rejected, because the published
+# data itself exceeds some documented ranges. "missing" describes how the dataset encodes a
+# missing value (the file has no empty cells). "sensitive" marks attributes the datasheet
+# names as protected or sensitive.
+columns:
+  - name: fraud_bool
+    kind: target
+    description: "Fraud label: 1 = fraudulent application, 0 = legitimate."
+  - name: income
+    kind: float
+    description: "Annual income of the applicant, in decile form."
+    range: [0.1, 0.9]
+    sensitive: true
+  - name: name_email_similarity
+    kind: float
+    description: "Similarity between the email address and the applicant's name (higher = more similar)."
+    range: [0.0, 1.0]
+  - name: prev_address_months_count
+    kind: integer
+    description: "Months at the previous registered address, if applicable."
+    range: [-1, 380]
+    missing: {equals: -1}
+  - name: current_address_months_count
+    kind: integer
+    description: "Months at the currently registered address."
+    range: [-1, 429]
+    missing: {equals: -1}
+  - name: customer_age
+    kind: integer
+    description: "Applicant age in years, rounded to the decade."
+    range: [10, 90]
+    sensitive: true
+  - name: days_since_request
+    kind: float
+    description: "Days passed since the application was made."
+    range: [0, 79]
+  - name: intended_balcon_amount
+    kind: float
+    description: "Initial transferred amount for the application (no currency documented)."
+    range: [-16, 114]
+    missing: {below: 0}
+  - name: payment_type
+    kind: categorical
+    description: "Credit payment plan type (anonymised)."
+    categories: [AA, AB, AC, AD, AE]
+  - name: zip_count_4w
+    kind: integer
+    description: "Applications with the same zip code in the last 4 weeks."
+    range: [1, 6830]
+  - name: velocity_6h
+    kind: float
+    description: "Average applications per hour over the last 6 hours."
+    range: [-175, 16818]
+  - name: velocity_24h
+    kind: float
+    description: "Average applications per hour over the last 24 hours."
+    range: [1297, 9586]
+  - name: velocity_4w
+    kind: float
+    description: "Average applications per hour over the last 4 weeks."
+    range: [2825, 7020]
+  - name: bank_branch_count_8w
+    kind: integer
+    description: "Applications at the selected bank branch in the last 8 weeks."
+    range: [0, 2404]
+  - name: date_of_birth_distinct_emails_4w
+    kind: integer
+    description: "Distinct emails for applicants with the same date of birth in the last 4 weeks."
+    range: [0, 39]
+  - name: employment_status
+    kind: categorical
+    description: "Employment status of the applicant (anonymised)."
+    categories: [CA, CB, CC, CD, CE, CF, CG]
+    sensitive: true
+  - name: credit_risk_score
+    kind: integer
+    description: "Internal score of application risk."
+    range: [-191, 389]
+  - name: email_is_free
+    kind: binary
+    description: "1 if the email domain is free, 0 if paid."
+  - name: housing_status
+    kind: categorical
+    description: "Current residential status of the applicant (anonymised)."
+    categories: [BA, BB, BC, BD, BE, BF, BG]
+  - name: phone_home_valid
+    kind: binary
+    description: "1 if the provided home phone is valid."
+  - name: phone_mobile_valid
+    kind: binary
+    description: "1 if the provided mobile phone is valid."
+  - name: bank_months_count
+    kind: integer
+    description: "Age of the previous account in months, if one was held."
+    range: [-1, 32]
+    missing: {equals: -1}
+  - name: has_other_cards
+    kind: binary
+    description: "1 if the applicant has other cards from the same bank."
+  - name: proposed_credit_limit
+    kind: float
+    description: "Applicant's proposed credit limit (no currency documented)."
+    range: [200, 2000]
+  - name: foreign_request
+    kind: binary
+    description: "1 if the request's origin country differs from the bank's country."
+  - name: source
+    kind: categorical
+    description: "Online source of the application: browser (INTERNET) or app (TELEAPP)."
+    categories: [INTERNET, TELEAPP]
+  - name: session_length_in_minutes
+    kind: float
+    description: "Length of the user session on the banking website, in minutes."
+    range: [-1, 107]
+    missing: {equals: -1}
+  - name: device_os
+    kind: categorical
+    description: "Operating system of the device that made the request."
+    categories: [linux, macintosh, other, windows, x11]
+  - name: keep_alive_session
+    kind: binary
+    description: "User option on session logout."
+  - name: device_distinct_emails_8w
+    kind: integer
+    description: "Distinct emails used on the banking website from the same device in the last 8 weeks."
+    range: [-1, 2]
+    missing: {equals: -1}
+  - name: device_fraud_count
+    kind: integer
+    description: "Number of fraudulent applications made with the same device."
+    range: [0, 1]
+  - name: month
+    kind: time
+    description: "Month in which the application was made (0-7)."
+    range: [0, 7]

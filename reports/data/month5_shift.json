@@ -1,0 +1,747 @@
+{
+  "comparisons": {
+    "month_4_vs_months_0_3": {
+      "psi": [
+        {
+          "band": "large",
+          "feature": "velocity_4w",
+          "psi": 2.607224384822931
+        },
+        {
+          "band": "large",
+          "feature": "velocity_24h",
+          "psi": 0.48918269547557786
+        },
+        {
+          "band": "large",
+          "feature": "velocity_6h",
+          "psi": 0.26511108431993835
+        },
+        {
+          "band": "moderate",
+          "feature": "date_of_birth_distinct_emails_4w",
+          "psi": 0.13237132947976524
+        },
+        {
+          "band": "moderate",
+          "feature": "credit_risk_score",
+          "psi": 0.1220264105455977
+        },
+        {
+          "band": "stable",
+          "feature": "zip_count_4w",
+          "psi": 0.05983690991028506
+        },
+        {
+          "band": "stable",
+          "feature": "proposed_credit_limit",
+          "psi": 0.051280462182565566
+        },
+        {
+          "band": "stable",
+          "feature": "keep_alive_session",
+          "psi": 0.043711348503019595
+        },
+        {
+          "band": "stable",
+          "feature": "session_length_in_minutes",
+          "psi": 0.03851871564986061
+        },
+        {
+          "band": "stable",
+          "feature": "name_email_similarity",
+          "psi": 0.03672385402442907
+        },
+        {
+          "band": "stable",
+          "feature": "payment_type",
+          "psi": 0.03533561780222882
+        },
+        {
+          "band": "stable",
+          "feature": "intended_balcon_amount",
+          "psi": 0.031289982444994965
+        },
+        {
+          "band": "stable",
+          "feature": "income",
+          "psi": 0.028916446207811808
+        },
+        {
+          "band": "stable",
+          "feature": "device_os",
+          "psi": 0.026344377701206376
+        },
+        {
+          "band": "stable",
+          "feature": "employment_status",
+          "psi": 0.023263023989091584
+        },
+        {
+          "band": "stable",
+          "feature": "email_is_free",
+          "psi": 0.019245323806647535
+        },
+        {
+          "band": "stable",
+          "feature": "housing_status",
+          "psi": 0.018747498809942136
+        },
+        {
+          "band": "stable",
+          "feature": "prev_address_months_count",
+          "psi": 0.015130013257274347
+        },
+        {
+          "band": "stable",
+          "feature": "bank_branch_count_8w",
+          "psi": 0.014516273552533805
+        },
+        {
+          "band": "stable",
+          "feature": "has_other_cards",
+          "psi": 0.0072478316981778
+        },
+        {
+          "band": "stable",
+          "feature": "customer_age",
+          "psi": 0.0070544032495138825
+        },
+        {
+          "band": "stable",
+          "feature": "bank_months_count",
+          "psi": 0.006897491157073414
+        },
+        {
+          "band": "stable",
+          "feature": "days_since_request",
+          "psi": 0.0059502353769746675
+        },
+        {
+          "band": "stable",
+          "feature": "current_address_months_count",
+          "psi": 0.005714437060929288
+        },
+        {
+          "band": "stable",
+          "feature": "source",
+          "psi": 0.0012117894706353376
+        },
+        {
+          "band": "stable",
+          "feature": "phone_home_valid",
+          "psi": 0.0011146506895796044
+        },
+        {
+          "band": "stable",
+          "feature": "device_distinct_emails_8w",
+          "psi": 4.034620930531997e-06
+        },
+        {
+          "band": "stable",
+          "feature": "phone_mobile_valid",
+          "psi": 9.030863512805063e-07
+        },
+        {
+          "band": "stable",
+          "feature": "foreign_request",
+          "psi": 0.0
+        }
+      ],
+      "reference_rows": 547975,
+      "separability": {
+        "fold_auc": [
+          0.9111456550380193,
+          0.9138049407764142,
+          0.9141376734702257,
+          0.9129982330716779,
+          0.9112929478815667
+        ],
+        "mean_auc": 0.9126758900475809,
+        "rows_per_period": 127691,
+        "top_features": [
+          {
+            "feature": "velocity_4w",
+            "gain_share": 0.8994862480206498
+          },
+          {
+            "feature": "velocity_24h",
+            "gain_share": 0.02435363419996851
+          },
+          {
+            "feature": "velocity_6h",
+            "gain_share": 0.010337658913024376
+          },
+          {
+            "feature": "date_of_birth_distinct_emails_4w",
+            "gain_share": 0.006142080144195284
+          },
+          {
+            "feature": "credit_risk_score",
+            "gain_share": 0.005199038945368091
+          },
+          {
+            "feature": "intended_balcon_amount",
+            "gain_share": 0.004966670274641315
+          },
+          {
+            "feature": "prev_address_months_count",
+            "gain_share": 0.004219726669878771
+          },
+          {
+            "feature": "housing_status",
+            "gain_share": 0.0037290460379896446
+          },
+          {
+            "feature": "name_email_similarity",
+            "gain_share": 0.0036537348062056552
+          },
+          {
+            "feature": "keep_alive_session",
+            "gain_share": 0.0034899044423355287
+          }
+        ]
+      },
+      "target_rows": 127691
+    },
+    "month_5_vs_months_0_4": {
+      "psi": [
+        {
+          "band": "large",
+          "feature": "velocity_4w",
+          "psi": 3.710839794768551
+        },
+        {
+          "band": "large",
+          "feature": "velocity_24h",
+          "psi": 0.7757563210114014
+        },
+        {
+          "band": "large",
+          "feature": "velocity_6h",
+          "psi": 0.3884707040176919
+        },
+        {
+          "band": "moderate",
+          "feature": "zip_count_4w",
+          "psi": 0.1964601592259137
+        },
+        {
+          "band": "moderate",
+          "feature": "date_of_birth_distinct_emails_4w",
+          "psi": 0.1775040690583165
+        },
+        {
+          "band": "moderate",
+          "feature": "name_email_similarity",
+          "psi": 0.1679829837681656
+        },
+        {
+          "band": "moderate",
+          "feature": "credit_risk_score",
+          "psi": 0.15318636896960358
+        },
+        {
+          "band": "moderate",
+          "feature": "prev_address_months_count",
+          "psi": 0.11833003560518567
+        },
+        {
+          "band": "stable",
+          "feature": "session_length_in_minutes",
+          "psi": 0.09664079854314739
+        },
+        {
+          "band": "stable",
+          "feature": "current_address_months_count",
+          "psi": 0.09354614694866457
+        },
+        {
+          "band": "stable",
+          "feature": "phone_home_valid",
+          "psi": 0.058251518492829266
+        },
+        {
+          "band": "stable",
+          "feature": "proposed_credit_limit",
+          "psi": 0.04238544694848807
+        },
+        {
+          "band": "stable",
+          "feature": "payment_type",
+          "psi": 0.038963197838285286
+        },
+        {
+          "band": "stable",
+          "feature": "days_since_request",
+          "psi": 0.03454332416306753
+        },
+        {
+          "band": "stable",
+          "feature": "employment_status",
+          "psi": 0.025950337197520965
+        },
+        {
+          "band": "stable",
+          "feature": "housing_status",
+          "psi": 0.023287818953095556
+        },
+        {
+          "band": "stable",
+          "feature": "bank_months_count",
+          "psi": 0.021452346083362887
+        },
+        {
+          "band": "stable",
+          "feature": "intended_balcon_amount",
+          "psi": 0.0196521427962688
+        },
+        {
+          "band": "stable",
+          "feature": "has_other_cards",
+          "psi": 0.01872341663738198
+        },
+        {
+          "band": "stable",
+          "feature": "income",
+          "psi": 0.01771646176930325
+        },
+        {
+          "band": "stable",
+          "feature": "device_os",
+          "psi": 0.0166942953022918
+        },
+        {
+          "band": "stable",
+          "feature": "phone_mobile_valid",
+          "psi": 0.011524304543399155
+        },
+        {
+          "band": "stable",
+          "feature": "bank_branch_count_8w",
+          "psi": 0.010126338290732376
+        },
+        {
+          "band": "stable",
+          "feature": "customer_age",
+          "psi": 0.008921612865169142
+        },
+        {
+          "band": "stable",
+          "feature": "email_is_free",
+          "psi": 0.0033532447770543306
+        },
+        {
+          "band": "stable",
+          "feature": "keep_alive_session",
+          "psi": 0.0031093417040537123
+        },
+        {
+          "band": "stable",
+          "feature": "device_distinct_emails_8w",
+          "psi": 0.0025098777018140238
+        },
+        {
+          "band": "stable",
+          "feature": "source",
+          "psi": 0.0005671998094065019
+        },
+        {
+          "band": "stable",
+          "feature": "foreign_request",
+          "psi": 0.0
+        }
+      ],
+      "reference_rows": 675666,
+      "separability": {
+        "fold_auc": [
+          0.9447784106150207,
+          0.9473066912658709,
+          0.9470178978454555,
+          0.9450836481102953,
+          0.9446053950246313
+        ],
+        "mean_auc": 0.9457584085722546,
+        "rows_per_period": 119323,
+        "top_features": [
+          {
+            "feature": "velocity_4w",
+            "gain_share": 0.9331468211318548
+          },
+          {
+            "feature": "velocity_24h",
+            "gain_share": 0.012960433424836956
+          },
+          {
+            "feature": "name_email_similarity",
+            "gain_share": 0.005889939175135023
+          },
+          {
+            "feature": "zip_count_4w",
+            "gain_share": 0.005546124852616403
+          },
+          {
+            "feature": "date_of_birth_distinct_emails_4w",
+            "gain_share": 0.004342512909509721
+          },
+          {
+            "feature": "prev_address_months_count",
+            "gain_share": 0.004279121055859911
+          },
+          {
+            "feature": "velocity_6h",
+            "gain_share": 0.004056248821303721
+          },
+          {
+            "feature": "credit_risk_score",
+            "gain_share": 0.003847524245488535
+          },
+          {
+            "feature": "current_address_months_count",
+            "gain_share": 0.0038214945121074428
+          },
+          {
+            "feature": "session_length_in_minutes",
+            "gain_share": 0.0037854420377943046
+          }
+        ]
+      },
+      "target_rows": 119323
+    }
+  },
+  "medians_by_month": {
+    "velocity_24h": {
+      "0": 5950.369140625,
+      "1": 5340.6611328125,
+      "2": 5044.82275390625,
+      "3": 4969.4453125,
+      "4": 4662.34033203125,
+      "5": 4215.33056640625
+    },
+    "velocity_4w": {
+      "0": 6343.5908203125,
+      "1": 5446.32421875,
+      "2": 5462.1669921875,
+      "3": 4909.927734375,
+      "4": 4695.65869140625,
+      "5": 4267.07080078125
+    },
+    "velocity_6h": {
+      "0": 7623.0458984375,
+      "1": 6482.0673828125,
+      "2": 6164.50732421875,
+      "3": 5940.0986328125,
+      "4": 5242.32421875,
+      "5": 4620.62109375
+    }
+  },
+  "missingness_by_month": [
+    {
+      "coded_share": 0.7002567200241618,
+      "column": "prev_address_months_count",
+      "fraud_rate_coded": 0.014782946237950444,
+      "fraud_rate_not_coded": 0.003249533981560784,
+      "month": 0,
+      "rows": 132440
+    },
+    {
+      "coded_share": 0.7573107663375647,
+      "column": "prev_address_months_count",
+      "fraud_rate_coded": 0.011350467676516844,
+      "fraud_rate_not_coded": 0.0032610099444659695,
+      "month": 1,
+      "rows": 127620
+    },
+    {
+      "coded_share": 0.6623570036282934,
+      "column": "prev_address_months_count",
+      "fraud_rate_coded": 0.011716209811636853,
+      "fraud_rate_not_coded": 0.0029189189189189188,
+      "month": 2,
+      "rows": 136979
+    },
+    {
+      "coded_share": 0.6455583823607357,
+      "column": "prev_address_months_count",
+      "fraud_rate_coded": 0.01329050267862641,
+      "fraud_rate_not_coded": 0.00181315189352873,
+      "month": 3,
+      "rows": 150936
+    },
+    {
+      "coded_share": 0.7232302981416074,
+      "column": "prev_address_months_count",
+      "fraud_rate_coded": 0.014553329723876556,
+      "fraud_rate_not_coded": 0.003055940692113975,
+      "month": 4,
+      "rows": 127691
+    },
+    {
+      "coded_share": 0.8256245652556506,
+      "column": "prev_address_months_count",
+      "fraud_rate_coded": 0.013672905923910838,
+      "fraud_rate_not_coded": 0.0030758879223338298,
+      "month": 5,
+      "rows": 119323
+    },
+    {
+      "coded_share": 0.004605859257022048,
+      "column": "current_address_months_count",
+      "fraud_rate_coded": 0.001639344262295082,
+      "fraud_rate_not_coded": 0.011370704695441098,
+      "month": 0,
+      "rows": 132440
+    },
+    {
+      "coded_share": 0.0026876665099514183,
+      "column": "current_address_months_count",
+      "fraud_rate_coded": 0.0029154518950437317,
+      "fraud_rate_not_coded": 0.00940468427131375,
+      "month": 1,
+      "rows": 127620
+    },
+    {
+      "coded_share": 0.004686849809094825,
+      "column": "current_address_months_count",
+      "fraud_rate_coded": 0.004672897196261682,
+      "fraud_rate_not_coded": 0.008765045438875727,
+      "month": 2,
+      "rows": 136979
+    },
+    {
+      "coded_share": 0.004730481793607887,
+      "column": "current_address_months_count",
+      "fraud_rate_coded": 0.0028011204481792717,
+      "fraud_rate_not_coded": 0.009252972267710454,
+      "month": 3,
+      "rows": 150936
+    },
+    {
+      "coded_share": 0.004056668050214972,
+      "column": "current_address_months_count",
+      "fraud_rate_coded": 0.0019305019305019305,
+      "fraud_rate_not_coded": 0.011409654565041321,
+      "month": 4,
+      "rows": 127691
+    },
+    {
+      "coded_share": 0.0016761227927557974,
+      "column": "current_address_months_count",
+      "fraud_rate_coded": 0.005,
+      "fraud_rate_not_coded": 0.011836505124954879,
+      "month": 5,
+      "rows": 119323
+    },
+    {
+      "coded_share": 0.695016611295681,
+      "column": "intended_balcon_amount",
+      "fraud_rate_coded": 0.0127868068833652,
+      "fraud_rate_not_coded": 0.007996632996632997,
+      "month": 0,
+      "rows": 132440
+    },
+    {
+      "coded_share": 0.7418116282714308,
+      "column": "intended_balcon_amount",
+      "fraud_rate_coded": 0.011365796978979614,
+      "fraud_rate_not_coded": 0.0037025796661608497,
+      "month": 1,
+      "rows": 127620
+    },
+    {
+      "coded_share": 0.725140349980654,
+      "column": "intended_balcon_amount",
+      "fraud_rate_coded": 0.010570930946652035,
+      "fraud_rate_not_coded": 0.003930942895086322,
+      "month": 2,
+      "rows": 136979
+    },
+    {
+      "coded_share": 0.7100559177399692,
+      "column": "intended_balcon_amount",
+      "fraud_rate_coded": 0.011402125535349389,
+      "fraud_rate_not_coded": 0.003884560016452254,
+      "month": 3,
+      "rows": 150936
+    },
+    {
+      "coded_share": 0.787299026556296,
+      "column": "intended_balcon_amount",
+      "fraud_rate_coded": 0.01330932747112831,
+      "fraud_rate_not_coded": 0.004197349042709867,
+      "month": 4,
+      "rows": 127691
+    },
+    {
+      "coded_share": 0.7723322410599801,
+      "column": "intended_balcon_amount",
+      "fraud_rate_coded": 0.014073808826242174,
+      "fraud_rate_not_coded": 0.004196421998085843,
+      "month": 5,
+      "rows": 119323
+    },
+    {
+      "coded_share": 0.13392479613409847,
+      "column": "bank_months_count",
+      "fraud_rate_coded": 0.018999830862039803,
+      "fraud_rate_not_coded": 0.01013922913960402,
+      "month": 0,
+      "rows": 132440
+    },
+    {
+      "coded_share": 0.28340385519511047,
+      "column": "bank_months_count",
+      "fraud_rate_coded": 0.014183808891838089,
+      "fraud_rate_not_coded": 0.007490268118794559,
+      "month": 1,
+      "rows": 127620
+    },
+    {
+      "coded_share": 0.3198373473306127,
+      "column": "bank_months_count",
+      "fraud_rate_coded": 0.011001803200109562,
+      "fraud_rate_not_coded": 0.0076850420745320286,
+      "month": 2,
+      "rows": 136979
+    },
+    {
+      "coded_share": 0.2595669687814703,
+      "column": "bank_months_count",
+      "fraud_rate_coded": 0.015033947623666343,
+      "fraud_rate_not_coded": 0.007185167952182394,
+      "month": 3,
+      "rows": 150936
+    },
+    {
+      "coded_share": 0.2771769349445145,
+      "column": "bank_months_count",
+      "fraud_rate_coded": 0.017997909191082982,
+      "fraud_rate_not_coded": 0.008830093826518452,
+      "month": 4,
+      "rows": 127691
+    },
+    {
+      "coded_share": 0.22847229788054274,
+      "column": "bank_months_count",
+      "fraud_rate_coded": 0.018560633849314064,
+      "fraud_rate_not_coded": 0.009830438513594247,
+      "month": 5,
+      "rows": 119323
+    },
+    {
+      "coded_share": 0.0017668378133494412,
+      "column": "session_length_in_minutes",
+      "fraud_rate_coded": 0.017094017094017096,
+      "fraud_rate_not_coded": 0.011315674023871836,
+      "month": 0,
+      "rows": 132440
+    },
+    {
+      "coded_share": 0.002335057201065664,
+      "column": "session_length_in_minutes",
+      "fraud_rate_coded": 0.003355704697986577,
+      "fraud_rate_not_coded": 0.009401360330500621,
+      "month": 1,
+      "rows": 127620
+    },
+    {
+      "coded_share": 0.0016498879390271501,
+      "column": "session_length_in_minutes",
+      "fraud_rate_coded": 0.008849557522123894,
+      "fraud_rate_not_coded": 0.008745694792801621,
+      "month": 2,
+      "rows": 136979
+    },
+    {
+      "coded_share": 0.0015702019398950548,
+      "column": "session_length_in_minutes",
+      "fraud_rate_coded": 0.008438818565400843,
+      "fraud_rate_not_coded": 0.009223684297838737,
+      "month": 3,
+      "rows": 150936
+    },
+    {
+      "coded_share": 0.0022162877571637782,
+      "column": "session_length_in_minutes",
+      "fraud_rate_coded": 0.0035335689045936395,
+      "fraud_rate_not_coded": 0.01138860982041944,
+      "month": 4,
+      "rows": 127691
+    },
+    {
+      "coded_share": 0.001969444281488062,
+      "column": "session_length_in_minutes",
+      "fraud_rate_coded": 0.01276595744680851,
+      "fraud_rate_not_coded": 0.011823189574096466,
+      "month": 5,
+      "rows": 119323
+    },
+    {
+      "coded_share": 0.00027937179099969797,
+      "column": "device_distinct_emails_8w",
+      "fraud_rate_coded": 0.08108108108108109,
+      "fraud_rate_not_coded": 0.011306390338587494,
+      "month": 0,
+      "rows": 132440
+    },
+    {
+      "coded_share": 0.0007443974298699264,
+      "column": "device_distinct_emails_8w",
+      "fraud_rate_coded": 0.0,
+      "fraud_rate_not_coded": 0.009394236424230543,
+      "month": 1,
+      "rows": 127620
+    },
+    {
+      "coded_share": 0.0003796202337584593,
+      "column": "device_distinct_emails_8w",
+      "fraud_rate_coded": 0.0,
+      "fraud_rate_not_coded": 0.008749187523278827,
+      "month": 2,
+      "rows": 136979
+    },
+    {
+      "coded_share": 0.000278263634918111,
+      "column": "device_distinct_emails_8w",
+      "fraud_rate_coded": 0.0,
+      "fraud_rate_not_coded": 0.009225018887430912,
+      "month": 3,
+      "rows": 150936
+    },
+    {
+      "coded_share": 0.0003915702751172753,
+      "column": "device_distinct_emails_8w",
+      "fraud_rate_coded": 0.0,
+      "fraud_rate_not_coded": 0.011375655157825463,
+      "month": 4,
+      "rows": 127691
+    },
+    {
+      "coded_share": 0.0002765602608047066,
+      "column": "device_distinct_emails_8w",
+      "fraud_rate_coded": 0.0,
+      "fraud_rate_not_coded": 0.011828317545477408,
+      "month": 5,
+      "rows": 119323
+    }
+  ],
+  "psi_bins": 10,
+  "scope": {
+    "decisions_based_on_this_report": "none (protocol: an amendment is the only route)",
+    "month_5_labels_used_for": "the missing-value table only (descriptive)",
+    "months_loaded": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "separability_model": {
+    "learning_rate": 0.05,
+    "n_estimators": 200,
+    "num_leaves": 31,
+    "type": "lightgbm"
+  }
+}

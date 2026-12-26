@@ -1,0 +1,70 @@
+{
+  "dataset_sha256_pinned": "7bf10a37ce07e72e14c1b09e5efee3d27261baff4facc7da767b0474dcf9b809",
+  "description": "Stage A training sample per development fold (protocol amendment A1.1)",
+  "evaluation_months_sampled": false,
+  "folds": [
+    {
+      "eval_months": [
+        3
+      ],
+      "file": "artifacts/samples/stage_a_fold1.npy",
+      "fit_months": [
+        0,
+        1,
+        2
+      ],
+      "fold": 1,
+      "fraud": 3896,
+      "legitimate": 98286,
+      "rows": 102182,
+      "sha256": "dde1d498a5f3bf4c684668f5516e4f242d5fbb477b3b4776f8c06c3e3e150a2f"
+    },
+    {
+      "eval_months": [
+        4
+      ],
+      "file": "artifacts/samples/stage_a_fold2.npy",
+      "fit_months": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fold": 2,
+      "fraud": 5288,
+      "legitimate": 135672,
+      "rows": 140960,
+      "sha256": "f104da9c8377c7bc6467c5e41637996ab940848b7f976679d132387e5c217740"
+    }
+  ],
+  "legitimate_fraction": 0.25,
+  "months": {
+    "0": {
+      "fraud": 1500,
+      "legitimate": 130940,
+      "legitimate_sampled": 32735,
+      "rows": 132440
+    },
+    "1": {
+      "fraud": 1198,
+      "legitimate": 126422,
+      "legitimate_sampled": 31606,
+      "rows": 127620
+    },
+    "2": {
+      "fraud": 1198,
+      "legitimate": 135781,
+      "legitimate_sampled": 33945,
+      "rows": 136979
+    },
+    "3": {
+      "fraud": 1392,
+      "legitimate": 149544,
+      "legitimate_sampled": 37386,
+      "rows": 150936
+    }
+  },
+  "row_id": "position among the development months' rows in the validated file; the file is ordered by month, so this is also the row's 0-based data-row number in Base.csv",
+  "rule": "all fraud rows of the fold's fit months plus round(fraction x legitimate rows) of each fit month, drawn without replacement with numpy default_rng([seed, month])",
+  "seed": 42
+}

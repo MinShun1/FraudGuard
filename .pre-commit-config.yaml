@@ -1,0 +1,36 @@
+# Install once per clone: `uv run pre-commit install`.
+# Ruff runs through uv so the hook uses exactly the version pinned in uv.lock (same as CI).
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+        exclude: ^(uv\.lock|envs/legacy/uv\.lock)$
+      - id: detect-private-key
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-toml
+      # Never rewrite the legacy research files (they are hash-pinned).
+      - id: end-of-file-fixer
+        exclude: ^(2_Notebook/credit-fraud-analytics\.(ipynb|pdf)|1_Data/Link to Kaggle Dataset\.txt)$
+      - id: trailing-whitespace
+        exclude: ^(2_Notebook/credit-fraud-analytics\.(ipynb|pdf)|1_Data/Link to Kaggle Dataset\.txt)$
+
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check (locked version)
+        entry: uv run ruff check --fix
+        language: system
+        types_or: [python, pyi]
+      - id: ruff-format
+        name: ruff format (locked version)
+        entry: uv run ruff format
+        language: system
+        types_or: [python, pyi]
+      - id: repo-safety
+        name: repository safety (data, models, secrets, legacy files)
+        entry: uv run python scripts/check_repo_safety.py
+        language: system
+        always_run: true

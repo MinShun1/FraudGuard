@@ -1,0 +1,170 @@
+{
+  "action": "stop and ask the owner",
+  "fold": 2,
+  "full_data_ranking": [
+    "gradient_boosting",
+    "xgboost",
+    "lightgbm",
+    "catboost"
+  ],
+  "full_data_top": [
+    "gradient_boosting",
+    "xgboost"
+  ],
+  "provenance": {
+    "dataset_sha256": "7bf10a37ce07e72e14c1b09e5efee3d27261baff4facc7da767b0474dcf9b809",
+    "git_commit": "79eb46fa213c7aec0c69b88c839289bcb4bb92c2",
+    "libraries": {
+      "catboost": "1.2.10",
+      "category-encoders": "2.13.0",
+      "imbalanced-learn": "0.14.2",
+      "lightgbm": "4.6.0",
+      "mlflow": "3.19.0",
+      "numpy": "2.4.6",
+      "optuna": "5.1.0",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.1",
+      "xgboost": "2.1.4"
+    },
+    "policy_config_sha256": "f217ffbbb69e655e9a1907a064477603885b11c5b51539f10a13b36aab73e3d0",
+    "python": "3.11.9",
+    "stage_a_sampling_sha256": "7b1ce210ff191b64b718feea511d0444adb8aad2b6c9c5923d976dae75d5fad3",
+    "training_config_sha256": "4c94d3f612818dd56cf2ef79ad4b5c5adc37f1908f0e8b64ed23cefeb44186be",
+    "uncommitted_changes": false,
+    "uncommitted_code": [],
+    "uv_lock_sha256": "bb5245f6585d82685564e553adcca91dea9485dab3e9240da89a9ba71fe060db"
+  },
+  "results": {
+    "catboost": {
+      "beta": null,
+      "fraud_weight": 1.0,
+      "iterations": 500,
+      "metrics": {
+        "achieved_fpr": 0.04999247459184562,
+        "detected_fraud": 797,
+        "eval_fraud": 1452,
+        "eval_rows": 127691,
+        "pr_auc": 0.17853510299579653,
+        "raw_score_threshold": 0.35964827938942334,
+        "recall_at_fpr": 0.5488980716253443,
+        "roc_auc": 0.906630306844835
+      },
+      "preprocessing_steps": 3,
+      "resources": {
+        "budget_gib": 3.66,
+        "peak_gib": 1.661,
+        "wall_seconds": 187.8,
+        "watchdog_gib": 4.16
+      },
+      "train_fraud": 5288,
+      "train_rows": 547975
+    },
+    "gradient_boosting": {
+      "beta": null,
+      "fraud_weight": 1.0,
+      "iterations": null,
+      "metrics": {
+        "achieved_fpr": 0.04999247459184562,
+        "detected_fraud": 828,
+        "eval_fraud": 1452,
+        "eval_rows": 127691,
+        "pr_auc": 0.1758042390352438,
+        "raw_score_threshold": 0.04003054678399599,
+        "recall_at_fpr": 0.5702479338842975,
+        "roc_auc": 0.9084641790899186
+      },
+      "preprocessing_steps": 4,
+      "resources": {
+        "budget_gib": 3.55,
+        "peak_gib": 1.399,
+        "wall_seconds": 1449.1,
+        "watchdog_gib": 4.05
+      },
+      "train_fraud": 5288,
+      "train_rows": 547975
+    },
+    "lightgbm": {
+      "beta": null,
+      "fraud_weight": 1.0,
+      "iterations": 500,
+      "metrics": {
+        "achieved_fpr": 0.04999247459184562,
+        "detected_fraud": 810,
+        "eval_fraud": 1452,
+        "eval_rows": 127691,
+        "pr_auc": 0.171860839880181,
+        "raw_score_threshold": 0.7699514906309814,
+        "recall_at_fpr": 0.5578512396694215,
+        "roc_auc": 0.9035890632218739
+      },
+      "preprocessing_steps": 3,
+      "resources": {
+        "budget_gib": 4.41,
+        "peak_gib": 1.225,
+        "wall_seconds": 21.2,
+        "watchdog_gib": 4.91
+      },
+      "train_fraud": 5288,
+      "train_rows": 547975
+    },
+    "xgboost": {
+      "beta": null,
+      "fraud_weight": 1.0,
+      "iterations": 500,
+      "metrics": {
+        "achieved_fpr": 0.04999247459184562,
+        "detected_fraud": 816,
+        "eval_fraud": 1452,
+        "eval_rows": 127691,
+        "pr_auc": 0.17099426695912334,
+        "raw_score_threshold": 0.336675226688385,
+        "recall_at_fpr": 0.5619834710743802,
+        "roc_auc": 0.9040938967772376
+      },
+      "preprocessing_steps": 3,
+      "resources": {
+        "budget_gib": 4.24,
+        "peak_gib": 1.309,
+        "wall_seconds": 32.2,
+        "watchdog_gib": 4.74
+      },
+      "train_fraud": 5288,
+      "train_rows": 547975
+    }
+  },
+  "rule": "full-data recall at 5% FPR compared as exact counts; on an exact tie, PR-AUC; on an exact tie in both, the Stage A ranking; the top two are compared as a set",
+  "shortlist_changed": true,
+  "stage": "stability_check",
+  "stage_a_shortlist": [
+    "gradient_boosting",
+    "catboost"
+  ],
+  "stage_b_estimate": {
+    "basis": "timing pilot worst-case upper bounds (reports/models/timing_pilot.json)",
+    "estimate_hours": 26.157416960168497,
+    "exceeds_limit": true,
+    "limit_hours": 8.5,
+    "per_type_hours": {
+      "catboost": 7.4470285005283445,
+      "gradient_boosting": 18.710388459640154
+    },
+    "shortlist": [
+      "gradient_boosting",
+      "catboost"
+    ]
+  },
+  "stage_b_estimate_full_data_top": {
+    "basis": "timing pilot worst-case upper bounds (reports/models/timing_pilot.json)",
+    "estimate_hours": 21.810691930240427,
+    "exceeds_limit": true,
+    "limit_hours": 8.5,
+    "per_type_hours": {
+      "gradient_boosting": 18.710388459640154,
+      "xgboost": 3.1003034706002732
+    },
+    "shortlist": [
+      "gradient_boosting",
+      "xgboost"
+    ]
+  }
+}

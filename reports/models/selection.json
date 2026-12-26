@@ -1,0 +1,486 @@
+{
+  "champion": "xgboost/s2",
+  "finalists": {
+    "gradient_boosting/s1": {
+      "beta": null,
+      "fraud_weight": 15.0,
+      "iterations": null,
+      "latency": {
+        "ms_per_1000_rows": 7.295780000276864,
+        "repeats": 5,
+        "rows": 10000,
+        "seed": 11,
+        "threads": 8,
+        "warmup": 1
+      },
+      "metrics": {
+        "achieved_fpr": 0.04999491145939344,
+        "detected_fraud": 760,
+        "eval_fraud": 1411,
+        "eval_rows": 119323,
+        "pr_auc": 0.19001325461889235,
+        "raw_score_threshold": 0.9541167533004405,
+        "recall_at_fpr": 0.5386250885896527,
+        "roc_auc": 0.8955300674928255
+      },
+      "preprocessing_steps": 4,
+      "refit_rounds": null,
+      "resources": {
+        "budget_gib": 5.47,
+        "peak_gib": 1.214,
+        "wall_seconds": 31.1,
+        "watchdog_gib": 5.97
+      },
+      "train_fraud": 6740,
+      "train_rows": 20220
+    },
+    "gradient_boosting/s2": {
+      "beta": null,
+      "fraud_weight": 9.962287940473416,
+      "iterations": null,
+      "latency": {
+        "ms_per_1000_rows": 6.78260999993654,
+        "repeats": 5,
+        "rows": 10000,
+        "seed": 11,
+        "threads": 8,
+        "warmup": 1
+      },
+      "metrics": {
+        "achieved_fpr": 0.04999491145939344,
+        "detected_fraud": 760,
+        "eval_fraud": 1411,
+        "eval_rows": 119323,
+        "pr_auc": 0.18718763235401598,
+        "raw_score_threshold": 0.22352449667857058,
+        "recall_at_fpr": 0.5386250885896527,
+        "roc_auc": 0.8960199221714145
+      },
+      "preprocessing_steps": 3,
+      "refit_rounds": null,
+      "resources": {
+        "budget_gib": 5.6,
+        "peak_gib": 1.589,
+        "wall_seconds": 557.4,
+        "watchdog_gib": 6.1
+      },
+      "train_fraud": 6740,
+      "train_rows": 675666
+    },
+    "gradient_boosting/s3": {
+      "beta": 0.20151705868810602,
+      "fraud_weight": 1.0,
+      "iterations": null,
+      "latency": {
+        "ms_per_1000_rows": 6.742340000346303,
+        "repeats": 5,
+        "rows": 10000,
+        "seed": 11,
+        "threads": 8,
+        "warmup": 1
+      },
+      "metrics": {
+        "achieved_fpr": 0.04999491145939344,
+        "detected_fraud": 768,
+        "eval_fraud": 1411,
+        "eval_rows": 119323,
+        "pr_auc": 0.17648403920627503,
+        "raw_score_threshold": 0.12531874829310183,
+        "recall_at_fpr": 0.5442948263642806,
+        "roc_auc": 0.8948046409125204
+      },
+      "natural_rate": {
+        "brier_score": 0.010649906323102178,
+        "calibration_intercept": 0.26686776383389277,
+        "calibration_slope": 0.9812879405126969,
+        "label": "prior-corrected, uncalibrated",
+        "mean_predicted": 0.008838465455748111,
+        "observed_rate": 0.01182504630289215,
+        "reliability": [
+          {
+            "fraud_rate": 8.380122349786307e-05,
+            "highest": 0.0006603600698801009,
+            "lowest": 0.0,
+            "mean_probability": 0.0004657463996101295,
+            "rows": 11933
+          },
+          {
+            "fraud_rate": 0.00016760244699572614,
+            "highest": 0.0009983848572064408,
+            "lowest": 0.0006604146280283831,
+            "mean_probability": 0.0008268321080392693,
+            "rows": 11933
+          },
+          {
+            "fraud_rate": 0.0009218134584764938,
+            "highest": 0.0013706452779872474,
+            "lowest": 0.0009984119921593734,
+            "mean_probability": 0.0011804598810652548,
+            "rows": 11933
+          },
+          {
+            "fraud_rate": 0.0007542742205833054,
+            "highest": 0.0018328729223166514,
+            "lowest": 0.001370648148372143,
+            "mean_probability": 0.0015911189966364254,
+            "rows": 11932
+          },
+          {
+            "fraud_rate": 0.0026818638954073082,
+            "highest": 0.0024430266625326,
+            "lowest": 0.0018329105803225494,
+            "mean_probability": 0.002121329123309947,
+            "rows": 11932
+          },
+          {
+            "fraud_rate": 0.0027656721421387863,
+            "highest": 0.0033160973450572007,
+            "lowest": 0.002443048156106242,
+            "mean_probability": 0.0028466588662189843,
+            "rows": 11932
+          },
+          {
+            "fraud_rate": 0.0055313442842775725,
+            "highest": 0.0047242338904109425,
+            "lowest": 0.0033161282477741348,
+            "mean_probability": 0.003958800563492618,
+            "rows": 11932
+          },
+          {
+            "fraud_rate": 0.008380824673147838,
+            "highest": 0.007444727815517939,
+            "lowest": 0.004724380641266056,
+            "mean_probability": 0.00590251723242428,
+            "rows": 11932
+          },
+          {
+            "fraud_rate": 0.018773047267851155,
+            "highest": 0.01551380328255557,
+            "lowest": 0.007445308691227044,
+            "mean_probability": 0.010553299999412454,
+            "rows": 11932
+          },
+          {
+            "fraud_rate": 0.07819309420046933,
+            "highest": 0.9999737389272012,
+            "lowest": 0.01551438999158513,
+            "mean_probability": 0.058939906335141214,
+            "rows": 11932
+          }
+        ]
+      },
+      "preprocessing_steps": 5,
+      "refit_rounds": null,
+      "resources": {
+        "budget_gib": 5.65,
+        "peak_gib": 1.22,
+        "wall_seconds": 105.8,
+        "watchdog_gib": 6.15
+      },
+      "train_fraud": 6740,
+      "train_rows": 141540
+    },
+    "xgboost/s1": {
+      "beta": null,
+      "fraud_weight": 15.0,
+      "iterations": 725,
+      "latency": {
+        "ms_per_1000_rows": 7.068269999581389,
+        "repeats": 5,
+        "rows": 10000,
+        "seed": 11,
+        "threads": 8,
+        "warmup": 1
+      },
+      "metrics": {
+        "achieved_fpr": 0.04999491145939344,
+        "detected_fraud": 763,
+        "eval_fraud": 1411,
+        "eval_rows": 119323,
+        "pr_auc": 0.1954067834859345,
+        "raw_score_threshold": 0.9524927139282227,
+        "recall_at_fpr": 0.5407512402551382,
+        "roc_auc": 0.8972093940830791
+      },
+      "preprocessing_steps": 4,
+      "refit_rounds": 725,
+      "resources": {
+        "budget_gib": 5.82,
+        "peak_gib": 1.246,
+        "wall_seconds": 11.8,
+        "watchdog_gib": 6.32
+      },
+      "train_fraud": 6740,
+      "train_rows": 20220
+    },
+    "xgboost/s2": {
+      "beta": null,
+      "fraud_weight": 9.962287940473416,
+      "iterations": 595,
+      "latency": {
+        "ms_per_1000_rows": 6.193789999815635,
+        "repeats": 5,
+        "rows": 10000,
+        "seed": 11,
+        "threads": 8,
+        "warmup": 1
+      },
+      "metrics": {
+        "achieved_fpr": 0.04999491145939344,
+        "detected_fraud": 759,
+        "eval_fraud": 1411,
+        "eval_rows": 119323,
+        "pr_auc": 0.19263376956271147,
+        "raw_score_threshold": 0.23461613059043884,
+        "recall_at_fpr": 0.5379163713678242,
+        "roc_auc": 0.8979584932563194
+      },
+      "preprocessing_steps": 2,
+      "refit_rounds": 595,
+      "resources": {
+        "budget_gib": 5.8,
+        "peak_gib": 1.452,
+        "wall_seconds": 30.6,
+        "watchdog_gib": 6.3
+      },
+      "train_fraud": 6740,
+      "train_rows": 675666
+    },
+    "xgboost/s3": {
+      "beta": 0.10075852934405301,
+      "fraud_weight": 1.0,
+      "iterations": 742,
+      "latency": {
+        "ms_per_1000_rows": 6.7845600002328865,
+        "repeats": 5,
+        "rows": 10000,
+        "seed": 11,
+        "threads": 8,
+        "warmup": 1
+      },
+      "metrics": {
+        "achieved_fpr": 0.04999491145939344,
+        "detected_fraud": 766,
+        "eval_fraud": 1411,
+        "eval_rows": 119323,
+        "pr_auc": 0.19228939847072543,
+        "raw_score_threshold": 0.23904240131378174,
+        "recall_at_fpr": 0.5428773919206237,
+        "roc_auc": 0.8983409452274923
+      },
+      "natural_rate": {
+        "brier_score": 0.010516493127547356,
+        "calibration_intercept": 0.3308866176016878,
+        "calibration_slope": 0.9950284274306248,
+        "label": "prior-corrected, uncalibrated",
+        "mean_predicted": 0.008697158815258978,
+        "observed_rate": 0.01182504630289215,
+        "reliability": [
+          {
+            "fraud_rate": 0.00016760244699572614,
+            "highest": 0.00034309837685564664,
+            "lowest": 9.5894914095578e-06,
+            "mean_probability": 0.00021325603911661014,
+            "rows": 11933
+          },
+          {
+            "fraud_rate": 8.380122349786307e-05,
+            "highest": 0.000604296439648659,
+            "lowest": 0.0003431060716176734,
+            "mean_probability": 0.0004710419201580831,
+            "rows": 11933
+          },
+          {
+            "fraud_rate": 0.0008380122349786307,
+            "highest": 0.0009238896774814231,
+            "lowest": 0.0006043180662734839,
+            "mean_probability": 0.0007583837973477544,
+            "rows": 11933
+          },
+          {
+            "fraud_rate": 0.0013409319477036541,
+            "highest": 0.0013482842446366611,
+            "lowest": 0.0009239785834156788,
+            "mean_probability": 0.001125432483149204,
+            "rows": 11932
+          },
+          {
+            "fraud_rate": 0.0015085484411666108,
+            "highest": 0.001955053266386943,
+            "lowest": 0.0013482971234602568,
+            "mean_probability": 0.0016355293605374466,
+            "rows": 11932
+          },
+          {
+            "fraud_rate": 0.0031847133757961785,
+            "highest": 0.002857383593499967,
+            "lowest": 0.0019550583177666277,
+            "mean_probability": 0.002371324358568882,
+            "rows": 11932
+          },
+          {
+            "fraud_rate": 0.004525645323499832,
+            "highest": 0.004376226343940939,
+            "lowest": 0.002857431949534587,
+            "mean_probability": 0.003547204454509371,
+            "rows": 11932
+          },
+          {
+            "fraud_rate": 0.00829701642641636,
+            "highest": 0.007406864444501595,
+            "lowest": 0.004376344676330213,
+            "mean_probability": 0.0056949954340469065,
+            "rows": 11932
+          },
+          {
+            "fraud_rate": 0.019862554475360377,
+            "highest": 0.016444261319944312,
+            "lowest": 0.007407253523226783,
+            "mean_probability": 0.010920254936817168,
+            "rows": 11932
+          },
+          {
+            "fraud_rate": 0.07844451894066376,
+            "highest": 0.8274383715294703,
+            "lowest": 0.016449772261022916,
+            "mean_probability": 0.06023623114060529,
+            "rows": 11932
+          }
+        ]
+      },
+      "preprocessing_steps": 4,
+      "refit_rounds": 742,
+      "resources": {
+        "budget_gib": 5.79,
+        "peak_gib": 1.263,
+        "wall_seconds": 13.2,
+        "watchdog_gib": 6.29
+      },
+      "train_fraud": 6740,
+      "train_rows": 74140
+    }
+  },
+  "intervals_note": "The bootstrap intervals are an operational device of the pre-registered selection rule, not independent statistical inference: the leader is chosen on the same month-5 rows that the intervals are computed on, and no correction for multiple comparisons is applied.",
+  "label": "month-5 development estimates; month 5 also selects the champion",
+  "leader": "gradient_boosting/s3",
+  "pr_auc": {
+    "gradient_boosting/s1": 0.19001325461889235,
+    "gradient_boosting/s2": 0.18718763235401598,
+    "gradient_boosting/s3": 0.17648403920627503,
+    "xgboost/s1": 0.1954067834859345,
+    "xgboost/s2": 0.19263376956271147,
+    "xgboost/s3": 0.19228939847072543
+  },
+  "pr_auc_differences": {
+    "gradient_boosting/s1": {
+      "confidence": 0.95,
+      "estimate": -0.005393528867042141,
+      "high": -0.0004454351767221596,
+      "low": -0.01105268687246029,
+      "resamples": 1000
+    },
+    "gradient_boosting/s2": {
+      "confidence": 0.95,
+      "estimate": -0.008219151131918512,
+      "high": -0.0017495720024232676,
+      "low": -0.01503171955507983,
+      "resamples": 1000
+    },
+    "gradient_boosting/s3": {
+      "confidence": 0.95,
+      "estimate": -0.018922744279659454,
+      "high": -0.010161180048655329,
+      "low": -0.027547049501052287,
+      "resamples": 1000
+    },
+    "xgboost/s2": {
+      "confidence": 0.95,
+      "estimate": -0.0027730139232230167,
+      "high": 0.003140527352808849,
+      "low": -0.009120968190947808,
+      "resamples": 1000
+    },
+    "xgboost/s3": {
+      "confidence": 0.95,
+      "estimate": -0.0031173850152090565,
+      "high": 0.0032232304154016112,
+      "low": -0.009033412629982699,
+      "resamples": 1000
+    }
+  },
+  "provenance": {
+    "dataset_sha256": "7bf10a37ce07e72e14c1b09e5efee3d27261baff4facc7da767b0474dcf9b809",
+    "git_commit": "01d831ad7da033a0b8e1c61fa5fc495ac1ae2d7d",
+    "libraries": {
+      "catboost": "1.2.10",
+      "category-encoders": "2.13.0",
+      "imbalanced-learn": "0.14.2",
+      "lightgbm": "4.6.0",
+      "mlflow": "3.19.0",
+      "numpy": "2.4.6",
+      "optuna": "5.1.0",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.1",
+      "xgboost": "2.1.4"
+    },
+    "policy_config_sha256": "f217ffbbb69e655e9a1907a064477603885b11c5b51539f10a13b36aab73e3d0",
+    "python": "3.11.9",
+    "stage_a_sampling_sha256": "7b1ce210ff191b64b718feea511d0444adb8aad2b6c9c5923d976dae75d5fad3",
+    "training_config_sha256": "4c94d3f612818dd56cf2ef79ad4b5c5adc37f1908f0e8b64ed23cefeb44186be",
+    "uncommitted_changes": true,
+    "uncommitted_code": [],
+    "uv_lock_sha256": "bb5245f6585d82685564e553adcca91dea9485dab3e9240da89a9ba71fe060db"
+  },
+  "recall_at_fpr": {
+    "gradient_boosting/s1": 0.5386250885896527,
+    "gradient_boosting/s2": 0.5386250885896527,
+    "gradient_boosting/s3": 0.5442948263642806,
+    "xgboost/s1": 0.5407512402551382,
+    "xgboost/s2": 0.5379163713678242,
+    "xgboost/s3": 0.5428773919206237
+  },
+  "recall_differences": {
+    "gradient_boosting/s1": {
+      "confidence": 0.95,
+      "estimate": -0.00566973777462787,
+      "high": 0.009213323883770386,
+      "low": -0.020552799433026236,
+      "resamples": 1000
+    },
+    "gradient_boosting/s2": {
+      "confidence": 0.95,
+      "estimate": -0.00566973777462787,
+      "high": 0.0049610205527994555,
+      "low": -0.015591778880226781,
+      "resamples": 1000
+    },
+    "xgboost/s1": {
+      "confidence": 0.95,
+      "estimate": -0.003543586109142405,
+      "high": 0.012048192771084376,
+      "low": -0.017026931254429525,
+      "resamples": 1000
+    },
+    "xgboost/s2": {
+      "confidence": 0.95,
+      "estimate": -0.006378454996456395,
+      "high": 0.006378454996456395,
+      "low": -0.01700921332388372,
+      "resamples": 1000
+    },
+    "xgboost/s3": {
+      "confidence": 0.95,
+      "estimate": -0.0014174344436569397,
+      "high": 0.012756909992912902,
+      "low": -0.012048192771084376,
+      "resamples": 1000
+    }
+  },
+  "stage": "stage_c",
+  "steps": [
+    "Leader by recall at 5% FPR: gradient_boosting/s3 (0.5443).",
+    "Tied with the leader (difference interval not entirely below 0): gradient_boosting/s1, gradient_boosting/s2, xgboost/s1, xgboost/s2, xgboost/s3.",
+    "Still tied on PR-AUC: xgboost/s1, xgboost/s2, xgboost/s3.",
+    "The simpler pipeline settles the tie: xgboost/s2."
+  ]
+}

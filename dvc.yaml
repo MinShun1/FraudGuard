@@ -1,0 +1,244 @@
+# Data, diagnostic and training pipeline. Do NOT run `dvc repro` without a stage name, not even
+# with --single-item: it goes through every stage and trains models on the real dataset. To only
+# validate the data, run `uv run dvc repro --single-item validate`: it reads the whole dataset,
+# checks its integrity and writes the Parquet copy and the validation summary. For everything else
+# see "Running the pipeline safely" in README.md; training stages need the owner's approval.
+# Outputs under 1_Data/processed stay in the local DVC cache (no remote: the dataset licence
+# does not allow sharing derived data). Reports are aggregate-only and committed to git.
+stages:
+  validate:
+    cmd: python -m fraudguard data validate
+    deps:
+      - 1_Data/raw/Base.csv
+      - configs/data.yaml
+      - configs/features.yaml
+      - src/fraudguard/config.py
+      - src/fraudguard/data/ingest.py
+      - src/fraudguard/data/schema.py
+    outs:
+      - 1_Data/processed/base_validated.parquet
+    metrics:
+      - reports/data/validation_summary.json:
+          cache: false
+
+  profile:
+    cmd: python -m fraudguard data profile
+    deps:
+      - 1_Data/processed/base_validated.parquet
+      - configs/data.yaml
+      - configs/features.yaml
+      - src/fraudguard/data/missing.py
+      - src/fraudguard/data/profile.py
+      - src/fraudguard/data/splits.py
+    outs:
+      - reports/data/data_profile.md:
+          cache: false
+      - reports/data/data_profile.json:
+          cache: false
+
+  # Phase 2, milestone M2. Sample identifiers stay in the local DVC cache; the manifest that
+  # records their counts and SHA-256 is committed.
+  stage_a_sample:
+    cmd: python -m fraudguard features stage-a-sample
+    deps:
+      - 1_Data/processed/base_validated.parquet
+      - configs/data.yaml
+      - configs/training.yaml
+      - src/fraudguard/data/splits.py
+      - src/fraudguard/features/sampling.py
+    outs:
+      - artifacts/samples/stage_a_fold1.npy
+      - artifacts/samples/stage_a_fold2.npy
+      - reports/models/stage_a_sampling.json:
+          cache: false
+      - reports/models/stage_a_sampling.md:
+          cache: false
+
+  feature_checks:
+    cmd: python -m fraudguard data checks
+    deps:
+      - 1_Data/processed/base_validated.parquet
+      - configs/data.yaml
+      - configs/features.yaml
+      - configs/training.yaml
+      - src/fraudguard/data/lean.py
+      - src/fraudguard/data/missing.py
+      - src/fraudguard/data/splits.py
+      - src/fraudguard/features/checks.py
+      - src/fraudguard/features/pipeline.py
+    outs:
+      - reports/data/feature_checks.json:
+          cache: false
+      - reports/data/feature_checks.md:
+          cache: false
+
+  month5_shift:
+    cmd: python -m fraudguard data shift
+    deps:
+      - 1_Data/processed/base_validated.parquet
+      - configs/data.yaml
+      - configs/features.yaml
+      - configs/training.yaml
+      - src/fraudguard/data/diagnostics.py
+      - src/fraudguard/data/lean.py
+      - src/fraudguard/data/missing.py
+      - src/fraudguard/data/splits.py
+      - src/fraudguard/models/families.py
+    outs:
+      - reports/data/month5_shift.json:
+          cache: false
+      - reports/data/month5_shift.md:
+          cache: false
+
+  missing_codes:
+    cmd: python -m fraudguard data missing-codes
+    deps:
+      - 1_Data/processed/base_validated.parquet
+      - configs/data.yaml
+      - configs/features.yaml
+      - configs/training.yaml
+      - src/fraudguard/data/lean.py
+      - src/fraudguard/data/splits.py
+      - src/fraudguard/evaluation/metrics.py
+      - src/fraudguard/features/fold_comparison.py
+      - src/fraudguard/features/missing_comparison.py
+      - src/fraudguard/features/pipeline.py
+      - src/fraudguard/models/families.py
+    outs:
+      - reports/data/missing_codes_comparison.json:
+          cache: false
+      - reports/data/missing_codes_comparison.md:
+          cache: false
+
+  # Phase 2 training (code from milestone M4). Stage A and the stability check were unfrozen on
+  # 2026-12-22 under the owner's M5 approval. Stage B was prepared and unfrozen the same day with
+  # the owner's shortlist (decision 92); the owner then approved the run past the 8.5 h checkpoint
+  # (A1.9; estimate 21.8 h), which --owner-approved records (decision 101). Stage C stays
+  # FROZEN. Each of these stages runs only with the owner's approval, one at a time and always
+  # with --single-item and its name: a plain `dvc repro` would train Stage A and the stability
+  # check again (decision 97). Stage B: docs/methodology/stage_b_resume.md, section 4.
+  stage_a:
+    cmd: python -m fraudguard models stage-a
+    deps:
+      - 1_Data/processed/base_validated.parquet
+      - artifacts/samples/stage_a_fold1.npy
+      - artifacts/samples/stage_a_fold2.npy
+      - reports/models/stage_a_sampling.json
+      - configs/training.yaml
+      - src/fraudguard/features
+      - src/fraudguard/models
+    outs:
+      - reports/models/stage_a.json:
+          cache: false
+      - reports/models/stage_a.md:
+          cache: false
+
+  stability_check:
+    cmd: python -m fraudguard models stability
+    deps:
+      - reports/models/stage_a.json
+      - configs/training.yaml
+      - src/fraudguard/models
+    outs:
+      - reports/models/stability_check.json:
+          cache: false
+      - reports/models/stability_check.md:
+          cache: false
+
+  stage_b:
+    cmd: python -m fraudguard models stage-b --shortlist gradient_boosting,xgboost --owner-approved
+    deps:
+      - 1_Data/processed/base_validated.parquet
+      - reports/models/stability_check.json
+      - reports/models/timing_pilot.json
+      - configs/data.yaml
+      - configs/features.yaml
+      - configs/training.yaml
+      - src/fraudguard/data/lean.py
+      - src/fraudguard/data/splits.py
+      - src/fraudguard/evaluation
+      - src/fraudguard/features
+      - src/fraudguard/models
+    outs:
+      - reports/models/stage_b_checkpoint.json:
+          cache: false
+      - reports/models/stage_b_checkpoint.md:
+          cache: false
+      - reports/models/tuning.json:
+          cache: false
+      - reports/models/tuning.md:
+          cache: false
+
+  stage_c:
+    cmd: python -m fraudguard models stage-c
+    frozen: true
+    deps:
+      - reports/models/tuning.json
+      - configs/training.yaml
+      - src/fraudguard/models
+      - src/fraudguard/evaluation
+    outs:
+      - artifacts/models
+      - reports/models/selection.json:
+          cache: false
+      - reports/models/selection.md:
+          cache: false
+
+  # Roadmap R2 (gate G2): month 5 only. The freeze is a separate, deliberate command
+  # (`python -m fraudguard decision freeze`), not a stage; after it, this stage refuses to run.
+  decision:
+    cmd: python -m fraudguard decision fit
+    frozen: true
+    deps:
+      - 1_Data/processed/base_validated.parquet
+      - artifacts/models
+      - reports/models/selection.json
+      - reports/models/notebook_baseline.json
+      - configs/data.yaml
+      - configs/features.yaml
+      - configs/policy.yaml
+      - configs/training.yaml
+      - src/fraudguard/decision
+      - src/fraudguard/evaluation
+    outs:
+      - artifacts/decision
+      - reports/decision/decision.json:
+          cache: false
+      - reports/decision/decision.md:
+          cache: false
+
+  # Roadmap R3 (gate G3): the single evaluation on months 6-7. The command refuses to run twice
+  # and needs the unlock variable, so `dvc repro` can never open the test months.
+  final_evaluation:
+    cmd: python -m fraudguard decision final
+    frozen: true
+    deps:
+      - 1_Data/processed/base_validated.parquet
+      - artifacts/frozen/manifest.json
+      - src/fraudguard/evaluation/final.py
+    outs:
+      - reports/final/final_evaluation.json:
+          cache: false
+      - reports/final/final_evaluation.md:
+          cache: false
+
+  # M2 addendum (owner-approved): descriptive check with and without the velocity features.
+  velocity_check:
+    cmd: python -m fraudguard data velocity-check
+    deps:
+      - 1_Data/processed/base_validated.parquet
+      - configs/data.yaml
+      - configs/features.yaml
+      - configs/training.yaml
+      - src/fraudguard/data/lean.py
+      - src/fraudguard/data/splits.py
+      - src/fraudguard/evaluation/metrics.py
+      - src/fraudguard/features/fold_comparison.py
+      - src/fraudguard/features/pipeline.py
+      - src/fraudguard/features/velocity_check.py
+      - src/fraudguard/models/families.py
+    outs:
+      - reports/data/velocity_check.json:
+          cache: false
+      - reports/data/velocity_check.md:
+          cache: false

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 0 56 56" width="56" height="56" role="img" aria-label="FraudGuard">
+  <path fill="#B51E2B" d="M24 1.5 45 8.6V27c0 13.4-9 22.7-21 27.5C12 49.7 3 40.4 3 27V8.6z"/>
+  <g fill="none" stroke="#F0E8D8" stroke-width="2.5" stroke-linecap="round">
+    <path d="M24 27v14"/><path d="M18.7 38.5V27a5.3 5.3 0 0 1 10.6 0v8"/><path d="M13.4 33V27a10.6 10.6 0 0 1 21.2 0v13"/>
+    <path d="M8.3 37.5V27a15.7 15.7 0 0 1 24.5-13"/><path d="M36.9 18a15.7 15.7 0 0 1 2.8 9v5"/>
+  </g>
+</svg>

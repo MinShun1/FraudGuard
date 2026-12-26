@@ -1,0 +1,147 @@
+{
+  "max_fpr": 0.05,
+  "model": {
+    "params": {
+      "class_weight": "balanced",
+      "learning_rate": 0.05,
+      "max_depth": -1,
+      "n_estimators": 500
+    },
+    "seed": 42,
+    "type": "lightgbm"
+  },
+  "results": [
+    {
+      "achieved_fpr": 0.049998662600973624,
+      "eval_months": [
+        3
+      ],
+      "eval_rows": 150936,
+      "fit_months": [
+        0,
+        1,
+        2
+      ],
+      "fit_rows": 397039,
+      "fold": 1,
+      "pr_auc": 0.14609224881813204,
+      "recall_at_fpr": 0.548132183908046,
+      "roc_auc": 0.9066992344466641,
+      "threshold": 0.7990707396292382,
+      "variant": "mapped"
+    },
+    {
+      "achieved_fpr": 0.049998662600973624,
+      "eval_months": [
+        3
+      ],
+      "eval_rows": 150936,
+      "fit_months": [
+        0,
+        1,
+        2
+      ],
+      "fit_rows": 397039,
+      "fold": 1,
+      "pr_auc": 0.14598935196598017,
+      "recall_at_fpr": 0.5359195402298851,
+      "roc_auc": 0.9070618165814114,
+      "threshold": 0.7838154778223673,
+      "variant": "raw"
+    },
+    {
+      "achieved_fpr": 0.049998662600973624,
+      "eval_months": [
+        3
+      ],
+      "eval_rows": 150936,
+      "fit_months": [
+        0,
+        1,
+        2
+      ],
+      "fit_rows": 397039,
+      "fold": 1,
+      "pr_auc": 0.14030548044648924,
+      "recall_at_fpr": 0.5416666666666666,
+      "roc_auc": 0.9071620494502521,
+      "threshold": 0.7906178557073055,
+      "variant": "mapped_except_intended_balcon_amount"
+    },
+    {
+      "achieved_fpr": 0.04999247459184562,
+      "eval_months": [
+        4
+      ],
+      "eval_rows": 127691,
+      "fit_months": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fit_rows": 547975,
+      "fold": 2,
+      "pr_auc": 0.171860839880181,
+      "recall_at_fpr": 0.5578512396694215,
+      "roc_auc": 0.9035890632218739,
+      "threshold": 0.7699514906309814,
+      "variant": "mapped"
+    },
+    {
+      "achieved_fpr": 0.04999247459184562,
+      "eval_months": [
+        4
+      ],
+      "eval_rows": 127691,
+      "fit_months": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fit_rows": 547975,
+      "fold": 2,
+      "pr_auc": 0.17278120896909632,
+      "recall_at_fpr": 0.5544077134986226,
+      "roc_auc": 0.9047220534088155,
+      "threshold": 0.7691086509207732,
+      "variant": "raw"
+    },
+    {
+      "achieved_fpr": 0.04999247459184562,
+      "eval_months": [
+        4
+      ],
+      "eval_rows": 127691,
+      "fit_months": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fit_rows": 547975,
+      "fold": 2,
+      "pr_auc": 0.17236409092539615,
+      "recall_at_fpr": 0.5516528925619835,
+      "roc_auc": 0.9032648771056222,
+      "threshold": 0.7656743604440436,
+      "variant": "mapped_except_intended_balcon_amount"
+    }
+  ],
+  "scope": {
+    "months_loaded": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "purpose": "descriptive; changes nothing in the pre-registered pipeline"
+  },
+  "variants": [
+    "mapped",
+    "raw",
+    "mapped_except_intended_balcon_amount"
+  ]
+}
