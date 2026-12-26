@@ -13,9 +13,9 @@ repos:
       - id: check-toml
       # Never rewrite the legacy research files (they are hash-pinned).
       - id: end-of-file-fixer
-        exclude: ^(2_Notebook/credit-fraud-analytics\.(ipynb|pdf)|1_Data/Link to Kaggle Dataset\.txt)$
+        exclude: ^(2_Notebook/credit-fraud-analytics\.(ipynb|pdf)|1_Data/kaggle_dataset_link\.txt)$
       - id: trailing-whitespace
-        exclude: ^(2_Notebook/credit-fraud-analytics\.(ipynb|pdf)|1_Data/Link to Kaggle Dataset\.txt)$
+        exclude: ^(2_Notebook/credit-fraud-analytics\.(ipynb|pdf)|1_Data/kaggle_dataset_link\.txt)$
 
   - repo: local
     hooks:

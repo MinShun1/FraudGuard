@@ -17,7 +17,7 @@ from views import (
 )
 
 st.set_page_config(
-    page_title="FraudGuard", page_icon=str(design.STATIC / "mark.svg"), layout="wide"
+    page_title="FraudGuard", page_icon=str(design.STATIC / "logo_mark.svg"), layout="wide"
 )
 # The icon of each page is app/static/icons/<url_path>.svg.
 page = st.navigation(

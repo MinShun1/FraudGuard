@@ -4,7 +4,7 @@
 decline.** A portfolio project that rebuilds an earlier notebook with an evaluation you can trust,
 and publishes the corrected results, including the unflattering ones.
 
-![Executive overview of the FraudGuard app, with the final results and their intervals](docs/images/overview.png)
+![Executive overview of the FraudGuard app, with the final results and their intervals](docs/screenshots/overview.png)
 
 **Contents:** [Project overview](#project-overview) · [Key features](#key-features) ·
 [Tech stack](#tech-stack) · [Project structure](#project-structure) ·
@@ -44,7 +44,7 @@ The app has six pages. Each one is stamped with the source of its numbers.
 
 | Why was this application flagged? | What if the costs were different? |
 |---|---|
-| ![Investigation page: score, recommended action and the strongest reasons](docs/images/investigation.png) | ![Business impact simulator with adjustable costs and review capacity](docs/images/simulator.png) |
+| ![Investigation page: score, recommended action and the strongest reasons](docs/screenshots/investigation.png) | ![Business impact simulator with adjustable costs and review capacity](docs/screenshots/simulator.png) |
 
 How the model was built:
 

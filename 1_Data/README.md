@@ -5,7 +5,7 @@ versions, and the raw file is large; see `docs/data_licence.md`.
 
 ## Getting the data
 
-1. Open the Kaggle page listed in `Link to Kaggle Dataset.txt`
+1. Open the Kaggle page listed in `kaggle_dataset_link.txt`
    (https://www.kaggle.com/datasets/sgpjesus/bank-account-fraud-dataset-neurips-2022).
 2. Download **`Base.csv`** only (the other five files are variants that FraudGuard does not use
    yet).
@@ -35,4 +35,4 @@ diagnostic and training stages on the real dataset. See
 | `raw/Base.csv` | No (git-ignored; DVC records its hash in `raw/Base.csv.dvc`) |
 | `raw/Base.csv.dvc` | Yes (a small pointer file with the hash, no data) |
 | `processed/` | No (built by DVC, kept in the local DVC cache) |
-| `Link to Kaggle Dataset.txt` | Yes (original file, unchanged) |
+| `kaggle_dataset_link.txt` | Yes (original file, unchanged) |
